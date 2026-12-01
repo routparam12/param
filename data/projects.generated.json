@@ -1,6 +1,32 @@
 {
-  "generated_at": "2026-11-28T11:44:09.320340+00:00",
+  "generated_at": "2026-12-01T21:02:31.988622+00:00",
   "projects": [
+    {
+      "name": "Veloura",
+      "tagline": "Veloura",
+      "description": "Veloura",
+      "category": "Project",
+      "technologies": [
+        "TypeScript"
+      ],
+      "highlights": [],
+      "url": "https://github.com/routparam12/Veloura",
+      "created_at": "2026-12-01T07:38:24Z",
+      "updated_at": "2026-12-01T07:39:09Z"
+    },
+    {
+      "name": "NyaySahayak",
+      "tagline": "NyaySahayak",
+      "description": "NyaySahayak",
+      "category": "Project",
+      "technologies": [
+        "TypeScript"
+      ],
+      "highlights": [],
+      "url": "https://github.com/routparam12/NyaySahayak",
+      "created_at": "2026-12-01T07:35:34Z",
+      "updated_at": "2026-12-01T07:36:18Z"
+    },
     {
       "name": "Yaadgaar",
       "tagline": "Yaadgaar streams weddings and other ceremonies live for guests who couldn't attend, saves every ceremony forever as a replayable archive, pu",
