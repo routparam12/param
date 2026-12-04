@@ -70,14 +70,21 @@
       }
     },
     "routparam12/Plant-Scienctist": {
-      "readme_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "readme_sha": "57543bd5a7306f8e1941cf8b2a1261360158f72d",
       "summary": {
         "name": "Plant-Scienctist",
-        "tagline": "A public GitHub project.",
-        "description": "A public GitHub project.",
+        "tagline": "AI-powered multilingual plant pathology diagnosis, voice-first agronomy assistant, and crop lifecycle tracking platform across Web and Mobil",
+        "description": "AI-powered multilingual plant pathology diagnosis, voice-first agronomy assistant, and crop lifecycle tracking platform across Web and Mobile.",
         "category": "Project",
         "technologies": [
-          "Python"
+          "adk-google",
+          "diagnostics",
+          "docker",
+          "fastapi",
+          "gemini-api",
+          "imagedetection",
+          "llm-evaluation",
+          "plantdiseaseclassification"
         ],
         "highlights": []
       }
