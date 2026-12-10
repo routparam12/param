@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Case study: SurveySenseAI router-based modular RAG system built with LangGraph, PgVector, Redis, RAGAS, and LangSmith." />
+  <meta name="theme-color" content="#0B0C0E" />
+  <title>SurveySenseAI Case Study | Paramjeet Rout</title>
+  <link rel="icon" type="image/png" href="love.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="theme.js"></script>
+</head>
+<body data-page="work">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="nav-placeholder"></div>
+
+  <main id="main-content" class="article-wrap">
+    <div class="container">
+      <a class="back-link" href="index.html#work">← Back to selected work</a>
+
+      <header class="article-header">
+        <span class="section-label">Case study</span>
+        <h1>SurveySenseAI</h1>
+        <p>Router-based modular RAG assistant replacing static customer support workflows with guarded retrieval, read-only database tools, and human escalation.</p>
+        <div class="article-meta">
+          <span><strong>Role:</strong> Lead GenAI engineer</span>
+          <span><strong>Context:</strong> Production system at Unimrkt (formerly Dora.ChatBot)</span>
+          <span class="mono">Oct 2025 – Present</span>
+        </div>
+        <div class="article-tags">
+          <span>LangGraph</span>
+          <span>PgVector</span>
+          <span>Redis</span>
+          <span>FastAPI</span>
+          <span>RAGAS</span>
+          <span>LangSmith</span>
+        </div>
+        <div class="article-actions">
+          <a href="https://github.com/routparam12/Dora.ChatBot" target="_blank" rel="noreferrer">View repository on GitHub ↗</a>
+        </div>
+      </header>
+
+      <section class="case-section">
+        <h2>Problem</h2>
+        <div class="case-prose">
+          <p>The existing support assistant relied on rigid scripted responses and could not answer questions that depended on live account status or policy updates. Analysts spent hours manually handling repeat inquiries and escalating edge cases.</p>
+          <p>Early single-prompt LLM prototypes hallucinated unsupported account details and had no defense against off-topic prompts, PII exposure, or prompt injection.</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Constraints</h2>
+        <div class="case-prose">
+          <ul>
+            <li>Zero write access to transactional databases from any model-invoked tool.</li>
+            <li>Strict filtering of PII, prompt-injection patterns, and out-of-scope requests before retrieval or generation.</li>
+            <li>Low-latency multi-turn memory so repeat follow-up turns do not re-query heavy database joins.</li>
+            <li>Auditable traces and repeatable evaluation scores before deploying prompt or retrieval updates.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Architecture</h2>
+        <div class="case-prose">
+          <div class="case-diagram">
+            <svg viewBox="0 0 820 340" role="img" aria-label="Detailed SurveySenseAI system architecture from incoming request through guardrails, LangGraph intent router, PgVector hybrid retrieval and reranker, read-only tools, human handoff, Redis cache, and RAGAS plus LangSmith evaluation">
+              <rect width="820" height="340" fill="var(--diag-bg)" />
+              <g stroke="var(--diag-line)" stroke-width="1.5" fill="none">
+                <path d="M136 86 H178" />
+                <path d="M358 86 H400" />
+                <path d="M490 122 V164" />
+                <path d="M490 144 H140 V164" />
+                <path d="M490 144 H718 V164" />
+                <path d="M140 232 V264 H410" />
+                <path d="M490 232 V264 H410" />
+                <path d="M718 232 V264 H410" />
+                <path d="M410 264 V280" />
+                <path d="M76 122 V210 H140" stroke-dasharray="4 4" />
+              </g>
+
+              <rect x="20" y="50" width="116" height="72" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="78" y="81" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">FastAPI gateway</text>
+              <text x="78" y="101" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Redis session</text>
+
+              <rect x="178" y="50" width="180" height="72" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="268" y="81" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Input guardrails</text>
+              <text x="268" y="101" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">PII · Injection · Topic</text>
+
+              <rect x="400" y="50" width="180" height="72" rx="8" fill="var(--diag-accent-fill)" stroke="var(--diag-accent-stroke)" stroke-width="1.4" />
+              <text x="490" y="81" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">LangGraph intent router</text>
+              <text x="490" y="101" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Deterministic state graph</text>
+
+              <rect x="616" y="50" width="184" height="72" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="708" y="81" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Model fallback layer</text>
+              <text x="708" y="101" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">OpenAI / Gemini routing</text>
+
+              <rect x="44" y="164" width="212" height="68" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="150" y="193" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Hybrid retrieval + rerank</text>
+              <text x="150" y="213" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">PgVector dense + lexical</text>
+
+              <rect x="380" y="164" width="220" height="68" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="490" y="193" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Read-only tool calls</text>
+              <text x="490" y="213" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Parameterized SQL &amp; JSON</text>
+
+              <rect x="636" y="164" width="164" height="68" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="718" y="193" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Human handoff</text>
+              <text x="718" y="213" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Context summary ticket</text>
+
+              <rect x="200" y="280" width="420" height="46" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="410" y="308" text-anchor="middle" fill="var(--diag-text)" font-family="JetBrains Mono, monospace" font-size="12">Response synthesis → RAGAS eval &amp; LangSmith trace logging</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>What I built</h2>
+        <div class="case-prose">
+          <ul>
+            <li>Input guardrail stage screening PII, prompt-injection attempts, and off-topic queries before expensive retrieval runs.</li>
+            <li>LangGraph intent router dispatching requests to PgVector hybrid retrieval with cross-encoder reranking, allow-listed read-only database tools, or structured human handoff.</li>
+            <li>Redis session cache paired with structured persistent memory so follow-up turns preserve context without redundant retrieval calls.</li>
+            <li>Automated CI evaluation using RAGAS (faithfulness, context precision, answer relevancy) alongside LangSmith trace inspection for latency and tool-call errors.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Evaluation and results</h2>
+        <div class="case-prose">
+          <p>Moving from a single-prompt bot to a guarded LangGraph router eliminated ungrounded answers on out-of-scope prompts and kept every database lookup strictly read-only and schema-validated.</p>
+          <p>Every prompt, chunking, or reranker change is now benchmarked against a fixed RAGAS test set and inspected in LangSmith traces before promotion.</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>What I would do next</h2>
+        <div class="case-prose">
+          <p>Add online feedback sampling directly from escalated human-handoff tickets to expand the regression dataset automatically, and introduce semantic response caching for top recurring policy questions to lower token spend further.</p>
+        </div>
+      </section>
+
+      <nav class="case-pager" aria-label="Case study navigation">
+        <a href="index.html#work">← All selected work</a>
+        <a href="case-study-fraud-detection.html">Next: Fraud User Detection V2 →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Paramjeet Rout</span>
+        <div class="footer-links">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="about.html">About</a>
+          <a href="Paramjeet_rout(01).pdf" download>Resume</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Case study: Fraud User Detection V2 PyTorch classifier scoring 500 to 800 daily signups against 2M+ accounts with 0.82 PR-AUC." />
+  <meta name="theme-color" content="#0B0C0E" />
+  <title>Fraud User Detection V2 Case Study | Paramjeet Rout</title>
+  <link rel="icon" type="image/png" href="love.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="theme.js"></script>
+</head>
+<body data-page="work">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="nav-placeholder"></div>
+
+  <main id="main-content" class="article-wrap">
+    <div class="container">
+      <a class="back-link" href="index.html#work">← Back to selected work</a>
+
+      <header class="article-header">
+        <span class="section-label">Case study</span>
+        <h1>Fraud User Detection V2</h1>
+        <p>PyTorch account-risk classifier scoring daily signups against historical user records, replacing brittle heuristic rules with tracked MLflow releases.</p>
+        <div class="article-meta">
+          <span><strong>Role:</strong> ML engineer (feature engineering, training, evaluation, deployment)</span>
+          <span><strong>Context:</strong> Production ML service at Unimrkt</span>
+          <span class="mono">2026</span>
+        </div>
+        <div class="article-tags">
+          <span>PyTorch</span>
+          <span>MLflow</span>
+          <span>scikit-learn</span>
+          <span>Python</span>
+          <span>SQL</span>
+        </div>
+        <div class="article-actions">
+          <a href="https://github.com/routparam12/SimilarAccountdetection.ML" target="_blank" rel="noreferrer">View baseline repo on GitHub ↗</a>
+        </div>
+      </header>
+
+      <section class="case-section">
+        <h2>Problem</h2>
+        <div class="case-prose">
+          <p>Duplicate and coordinated fraudulent signups bypassed exact-match rules by varying email aliases, device attributes, and signup timing. The legacy rule engine produced a 0.61 PR-AUC, letting bad accounts through while flooding analysts with false positives.</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Constraints</h2>
+        <div class="case-prose">
+          <ul>
+            <li>Severe class imbalance where confirmed fraudulent signups represent a small fraction of total traffic.</li>
+            <li>Daily scoring volume of 500 to 800 new signups compared against an existing base of over 2 million user records.</li>
+            <li>High cost of false blocks on legitimate panelists, requiring calibrated probabilities and review-queue thresholds rather than binary hard cuts.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Architecture</h2>
+        <div class="case-prose">
+          <div class="case-diagram">
+            <svg viewBox="0 0 820 300" role="img" aria-label="Fraud User Detection V2 scoring architecture from daily signup batch through candidate retrieval over 2M accounts, feature engineering, PyTorch classifier, calibrated risk tiers, and MLflow tracking">
+              <rect width="820" height="300" fill="var(--diag-bg)" />
+              <g stroke="var(--diag-line)" stroke-width="1.5" fill="none">
+                <path d="M168 96 H212" />
+                <path d="M396 96 H440" />
+                <path d="M624 96 H668" />
+                <path d="M734 134 V200 H556" />
+                <path d="M372 200 H264" />
+                <path d="M104 162 V134" stroke-dasharray="4 4" />
+              </g>
+
+              <rect x="20" y="58" width="148" height="76" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="94" y="90" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Daily signups</text>
+              <text x="94" y="110" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">500-800 / day</text>
+
+              <rect x="212" y="58" width="184" height="76" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="304" y="90" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Similarity &amp; features</text>
+              <text x="304" y="110" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">2M+ account index</text>
+
+              <rect x="440" y="58" width="184" height="76" rx="8" fill="var(--diag-accent-fill)" stroke="var(--diag-accent-stroke)" stroke-width="1.4" />
+              <text x="532" y="90" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">PyTorch classifier</text>
+              <text x="532" y="110" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">32k labelled set</text>
+
+              <rect x="668" y="58" width="132" height="76" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="734" y="90" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Risk tiers</text>
+              <text x="734" y="110" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Calibrated score</text>
+
+              <rect x="372" y="166" width="184" height="68" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="464" y="195" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">MLflow tracking</text>
+              <text x="464" y="215" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">PR-AUC · Calibration</text>
+
+              <rect x="20" y="166" width="244" height="68" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="142" y="195" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Analyst verification loop</text>
+              <text x="142" y="215" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Confirmed labels feed vNext</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>What I built</h2>
+        <div class="case-prose">
+          <ul>
+            <li>Candidate blocking and similarity features across email structure, IP geolocation, browser fingerprint overlap, and registration velocity against 2M+ existing profiles.</li>
+            <li>Tabular PyTorch neural classifier trained on 32,000 labelled accounts with class-weighted loss and time-based train/validation splits to avoid leakage.</li>
+            <li>MLflow experiment tracking logging PR-AUC, precision at fixed recall thresholds, and artifact versions for reproducible promotion.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Evaluation and results</h2>
+        <div class="case-prose">
+          <p>On held-out chronological validation data, the PyTorch V2 model reached 0.82 PR-AUC compared to 0.61 for the prior rule-based baseline. Calibrated score thresholds separated high-confidence blocks from medium-risk manual reviews.</p>
+          <p>The pipeline scores 500 to 800 daily signups reliably without delaying onboarding flows.</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>What I would do next</h2>
+        <div class="case-prose">
+          <p>Add graph-based connected-component features to catch multi-hop device and IP rings earlier, and automate weekly PSI feature-drift alerts inside the MLflow monitoring pipeline.</p>
+        </div>
+      </section>
+
+      <nav class="case-pager" aria-label="Case study navigation">
+        <a href="case-study-surveysense.html">← Previous: SurveySenseAI</a>
+        <a href="case-study-plantscientist.html">Next: PlantScientist →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Paramjeet Rout</span>
+        <div class="footer-links">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="about.html">About</a>
+          <a href="Paramjeet_rout(01).pdf" download>Resume</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -7,3 +7,5 @@ partials/.codex
 Thumbs.db
 .vscode/
 *.log
+node_modules/
+

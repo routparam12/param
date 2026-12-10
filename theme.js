@@ -1,87 +1,126 @@
-// param/theme.js
+// theme.js — Theme persistence, accessible mobile navigation, FAQ accordion, and shared subpage header
 
 const body = document.body;
-const savedTheme = localStorage.getItem("portfolio-theme");
-const savedFont = localStorage.getItem("portfolio-font");
 
-if (savedTheme === "light") body.classList.add("light-mode");
-if (savedFont === "serif") body.classList.add("serif-mode");
+const syncThemeControls = () => {
+  const isLight = body.classList.contains("light-mode");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute("content", isLight ? "#FAFAFA" : "#0B0C0E");
+  }
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(isLight));
+    btn.setAttribute(
+      "aria-label",
+      isLight ? "Switch to dark theme" : "Switch to light theme",
+    );
+  });
+};
 
-// --- NEW: load the shared nav partial on subpages ---
-// Only runs if a page has <div id="nav-placeholder"></div>.
-// NOTE: fetch() needs http(s), not file://. Serve locally with
-// `npx serve` / VS Code Live Server, or just test after deploying.
+const applyTheme = (mode) => {
+  const isLight = mode === "light";
+  body.classList.toggle("light-mode", isLight);
+  try {
+    localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
+  } catch {
+    // Ignore storage restriction in private browsing
+  }
+  syncThemeControls();
+};
+
+try {
+  const savedTheme = localStorage.getItem("portfolio-theme");
+  if (savedTheme === "light") {
+    body.classList.add("light-mode");
+  }
+} catch {
+  // Default to dark theme
+}
+syncThemeControls();
+
+const bindMobileNav = (root = document) => {
+  const toggle = root.querySelector("[data-menu-toggle]");
+  const drawer = root.querySelector("[data-mobile-nav]");
+  if (!toggle || !drawer || toggle.dataset.bound === "true") return;
+  toggle.dataset.bound = "true";
+
+  const setOpen = (open) => {
+    drawer.classList.toggle("is-open", open);
+    drawer.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  };
+
+  toggle.addEventListener("click", () => {
+    setOpen(!drawer.classList.contains("is-open"));
+  });
+
+  drawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+};
+
+bindMobileNav(document);
+
+// Load shared header partial on subpages (about, case studies, projects)
 const navPlaceholder = document.querySelector("#nav-placeholder");
 if (navPlaceholder) {
   fetch("partials/nav.html")
-    .then((r) => r.text())
+    .then((response) => response.text())
     .then((html) => {
       navPlaceholder.innerHTML = html;
       const current = body.dataset.page;
       if (current) {
-        const activeLink = navPlaceholder.querySelector(`a[data-page="${current}"]`);
-        if (activeLink) activeLink.classList.add("active");
+        navPlaceholder
+          .querySelectorAll(`a[data-page="${current}"]`)
+          .forEach((link) => link.setAttribute("aria-current", "page"));
       }
+      syncThemeControls();
+      bindMobileNav(navPlaceholder);
     })
     .catch(() => {
-      // Fallback so the page isn't left with an empty header if fetch fails
       navPlaceholder.innerHTML =
-        '<header class="site-nav"><a class="logo-link" href="index.html">PARAMJEET ROUT</a><ul><li><a class="nav-cta" href="Paramjeet_Rout_Resume.pdf" download>Download resume</a></li></ul></header>';
+        '<header class="site-header"><div class="header-inner"><a class="brand-link" href="index.html">Paramjeet Rout</a><nav class="site-nav" aria-label="Primary navigation"><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#writing">Writing</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav><div class="header-actions"><a class="btn btn-secondary btn-sm" href="Paramjeet_rout(01).pdf" download>Resume</a></div></div></header>';
     });
 }
 
-const themeToggle = document.querySelector("#theme-toggle");
-const fontToggle = document.querySelector("#font-toggle");
-
-themeToggle?.addEventListener("click", () => {
-  body.classList.toggle("light-mode");
-  localStorage.setItem("portfolio-theme", body.classList.contains("light-mode") ? "light" : "dark");
+// Delegated theme toggle handler
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-theme-toggle]");
+  if (!trigger) return;
+  const nextMode = body.classList.contains("light-mode") ? "dark" : "light";
+  applyTheme(nextMode);
 });
 
-fontToggle?.addEventListener("click", () => {
-  body.classList.toggle("serif-mode");
-  localStorage.setItem("portfolio-font", body.classList.contains("serif-mode") ? "serif" : "sans");
-});
+// Accessible FAQ accordion
+const initFaq = () => {
+  const accordion = document.querySelector("[data-faq-accordion]");
+  if (!accordion) return;
+  const items = Array.from(accordion.querySelectorAll(".faq-item"));
 
-const updateClock = () => {
-  const now = new Date();
-  const date = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata", weekday: "long", day: "2-digit", month: "long"
-  }).format(now);
-  const time = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-  }).format(now);
-  const dateNode = document.querySelector("#local-date");
-  const timeNode = document.querySelector("#local-time");
-  if (dateNode) dateNode.textContent = date;
-  if (timeNode) timeNode.textContent = `${time} IST`;
-};
+  const setItemState = (item, open) => {
+    item.dataset.open = String(open);
+    const btn = item.querySelector(".faq-trigger");
+    const panel = item.querySelector(".faq-panel");
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (panel) panel.hidden = !open;
+  };
 
-updateClock();
-setInterval(updateClock, 1000);
-const yearNode = document.querySelector("#year");
-if (yearNode) yearNode.textContent = new Date().getFullYear();
-
-const reveals = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-  reveals.forEach((element) => observer.observe(element));
-} else {
-  reveals.forEach((element) => element.classList.add("visible"));
-}
-
-document.querySelectorAll(".faq details").forEach((detail) => {
-  detail.addEventListener("toggle", () => {
-    if (!detail.open) return;
-    document.querySelectorAll(".faq details").forEach((other) => {
-      if (other !== detail) other.open = false;
+  items.forEach((item) => {
+    const btn = item.querySelector(".faq-trigger");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const isOpen = item.dataset.open === "true";
+      items.forEach((other) => setItemState(other, other === item ? !isOpen : false));
     });
   });
-});
+};
+
+initFaq();

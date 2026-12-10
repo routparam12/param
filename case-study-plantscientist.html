@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Case study: PlantScientist multimodal plant-disease diagnosis app with YOLO, fine-tuned classifier across 200+ classes, Sarvam/Whisper voice, FastAPI, React Native, and Langfuse." />
+  <meta name="theme-color" content="#0B0C0E" />
+  <title>PlantScientist Case Study | Paramjeet Rout</title>
+  <link rel="icon" type="image/png" href="love.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="theme.js"></script>
+</head>
+<body data-page="work">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="nav-placeholder"></div>
+
+  <main id="main-content" class="article-wrap">
+    <div class="container">
+      <a class="back-link" href="index.html#work">← Back to selected work</a>
+
+      <header class="article-header">
+        <span class="section-label">Case study</span>
+        <h1>PlantScientist</h1>
+        <p>Multimodal plant-disease diagnostic application combining YOLO leaf localization, a fine-tuned 200+ class classifier, regional voice input, and Langfuse observability.</p>
+        <div class="article-meta">
+          <span><strong>Role:</strong> Backend &amp; LLM / ML integration</span>
+          <span><strong>Context:</strong> Deployed web and mobile agronomy application</span>
+          <span class="mono">2025 – 2026</span>
+        </div>
+        <div class="article-tags">
+          <span>YOLO</span>
+          <span>PyTorch</span>
+          <span>FastAPI</span>
+          <span>Sarvam / Whisper</span>
+          <span>React Native</span>
+          <span>Langfuse</span>
+        </div>
+        <div class="article-actions">
+          <a href="https://plantscientist.vercel.app/" target="_blank" rel="noreferrer">Open live demo ↗</a>
+          <a href="https://github.com/routparam12/Plant-Scienctist" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+        </div>
+      </header>
+
+      <section class="case-section">
+        <h2>Problem</h2>
+        <div class="case-prose">
+          <p>Field growers taking photos on mid-range smartphones often capture cluttered backgrounds, poor lighting, and multiple leaves in one frame. Raw image classifiers degrade rapidly on noisy field shots, and text-only interfaces exclude farmers who prefer speaking in Hindi or regional languages.</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Constraints</h2>
+        <div class="case-prose">
+          <ul>
+            <li>Support over 200 distinct plant-disease classes while keeping inference fast enough for mobile network uploads.</li>
+            <li>Handle spoken questions in English and Indian regional languages without forcing manual keyboard input.</li>
+            <li>Trace multimodal prompts, latency, and downstream treatment recommendations for quality auditing.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Architecture</h2>
+        <div class="case-prose">
+          <div class="case-screenshot">
+            <img
+              src="/assets/projects/plantscientist-live.png"
+              alt="PlantScientist web application displaying interactive leaf specimen anatomy and diagnostics"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="case-diagram">
+            <svg viewBox="0 0 820 300" role="img" aria-label="PlantScientist multimodal inference architecture connecting React Native and web clients to FastAPI, YOLO leaf cropper, fine-tuned 200 class classifier, Sarvam and Whisper voice services, and Langfuse tracing">
+              <rect width="820" height="300" fill="var(--diag-bg)" />
+              <g stroke="var(--diag-line)" stroke-width="1.5" fill="none">
+                <path d="M164 150 H212" />
+                <path d="M356 150 H396" />
+                <path d="M396 150 V88 H428" />
+                <path d="M396 150 V212 H428" />
+                <path d="M620 88 H656 V150 H676" />
+                <path d="M620 212 H656 V150 H676" />
+              </g>
+
+              <rect x="20" y="112" width="144" height="76" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="92" y="144" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Mobile &amp; web</text>
+              <text x="92" y="164" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">React Native · Photo/Voice</text>
+
+              <rect x="212" y="112" width="144" height="76" rx="8" fill="var(--diag-accent-fill)" stroke="var(--diag-accent-stroke)" stroke-width="1.4" />
+              <text x="284" y="144" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">FastAPI service</text>
+              <text x="284" y="164" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Orchestration API</text>
+
+              <rect x="428" y="50" width="192" height="76" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="524" y="82" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">YOLO + classifier</text>
+              <text x="524" y="102" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">88% acc · 200+ classes</text>
+
+              <rect x="428" y="174" width="192" height="76" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="524" y="206" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Voice pipeline</text>
+              <text x="524" y="226" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Sarvam AI · Whisper</text>
+
+              <rect x="676" y="112" width="124" height="76" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="738" y="144" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Langfuse</text>
+              <text x="738" y="164" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Traces &amp; latency</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>What I built</h2>
+        <div class="case-prose">
+          <ul>
+            <li>Two-stage vision pipeline using YOLO to localize leaf regions before running a fine-tuned classification model across 200+ plant-disease categories.</li>
+            <li>Multilingual voice endpoints integrating Sarvam AI and Whisper for speech-to-text and localized field guidance.</li>
+            <li>FastAPI backend serving both web and React Native clients, instrumented end to end with Langfuse trace logging.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Evaluation and results</h2>
+        <div class="case-prose">
+          <p>Adding YOLO leaf cropping before classification improved robustness on noisy field photos, reaching 88% classification accuracy across 200+ disease classes.</p>
+          <p>Langfuse traces provided visibility into per-stage latency across vision inference, speech transcription, and response generation.</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>What I would do next</h2>
+        <div class="case-prose">
+          <p>Quantize the leaf detector and classifier to run lightweight offline triage on-device for low-connectivity rural areas, syncing full diagnostic history when connectivity returns.</p>
+        </div>
+      </section>
+
+      <nav class="case-pager" aria-label="Case study navigation">
+        <a href="case-study-fraud-detection.html">← Previous: Fraud User Detection V2</a>
+        <a href="case-study-oltp-olap.html">Next: OLTP-to-OLAP pipeline →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Paramjeet Rout</span>
+        <div class="footer-links">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="about.html">About</a>
+          <a href="Paramjeet_rout(01).pdf" download>Resume</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

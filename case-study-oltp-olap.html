@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Case study: OLTP-to-OLAP data pipeline syncing PostgreSQL into Elasticsearch via Logstash with 3-minute incremental refreshes." />
+  <meta name="theme-color" content="#0B0C0E" />
+  <title>OLTP-to-OLAP Pipeline Case Study | Paramjeet Rout</title>
+  <link rel="icon" type="image/png" href="love.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="theme.js"></script>
+</head>
+<body data-page="work">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="nav-placeholder"></div>
+
+  <main id="main-content" class="article-wrap">
+    <div class="container">
+      <a class="back-link" href="index.html#work">← Back to selected work</a>
+
+      <header class="article-header">
+        <span class="section-label">Case study</span>
+        <h1>OLTP-to-OLAP pipeline</h1>
+        <p>Incremental PostgreSQL to Elasticsearch ingestion pipeline isolating 3 to 5 years of analytical reporting load from live transactional databases.</p>
+        <div class="article-meta">
+          <span><strong>Role:</strong> Data engineer (pipeline design, schema mapping, index tuning)</span>
+          <span><strong>Context:</strong> Production data infrastructure at Unimrkt</span>
+          <span class="mono">2025 – 2026</span>
+        </div>
+        <div class="article-tags">
+          <span>PostgreSQL</span>
+          <span>Logstash</span>
+          <span>Elasticsearch</span>
+          <span>SQL</span>
+        </div>
+      </header>
+
+      <section class="case-section">
+        <h2>Problem</h2>
+        <div class="case-prose">
+          <p>Analytical dashboards and ad-hoc historical queries ran directly against transactional PostgreSQL tables. Multi-year aggregations caused lock contention, CPU spikes, and latency degradation for live application users.</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Constraints</h2>
+        <div class="case-prose">
+          <ul>
+            <li>Maintain freshness within a few minutes of transactional writes so operations teams see near-live reporting.</li>
+            <li>Support 3 to 5 years of historical records without full-table nightly dumps or duplicate document drift.</li>
+            <li>Ensure zero schema disruption to the primary OLTP application tables.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Architecture</h2>
+        <div class="case-prose">
+          <div class="case-diagram">
+            <svg viewBox="0 0 820 260" role="img" aria-label="OLTP to OLAP incremental data sync diagram from PostgreSQL primary tables through watermarked Logstash JDBC extraction into Elasticsearch analytical indices and downstream BI queries">
+              <rect width="820" height="260" fill="var(--diag-bg)" />
+              <g stroke="var(--diag-line)" stroke-width="1.5" fill="none">
+                <path d="M188 130 H236" />
+                <path d="M416 130 H464" />
+                <path d="M636 130 H676" />
+              </g>
+
+              <rect x="20" y="84" width="168" height="92" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="104" y="122" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">PostgreSQL (OLTP)</text>
+              <text x="104" y="144" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Indexed updated_at</text>
+
+              <rect x="236" y="84" width="180" height="92" rx="8" fill="var(--diag-accent-fill)" stroke="var(--diag-accent-stroke)" stroke-width="1.4" />
+              <text x="326" y="122" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Logstash JDBC</text>
+              <text x="326" y="144" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">3-min watermark sync</text>
+
+              <rect x="464" y="84" width="172" height="92" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="550" y="122" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Elasticsearch</text>
+              <text x="550" y="144" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">Idempotent upsert IDs</text>
+
+              <rect x="676" y="84" width="124" height="92" rx="8" fill="var(--diag-node-bg)" stroke="var(--diag-node-stroke)" stroke-width="1.2" />
+              <text x="738" y="122" text-anchor="middle" fill="var(--diag-text)" font-family="Inter, sans-serif" font-size="13" font-weight="600">Analytics &amp; BI</text>
+              <text x="738" y="144" text-anchor="middle" fill="var(--diag-sub)" font-family="JetBrains Mono, monospace" font-size="11">3-5 yrs history</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>What I built</h2>
+        <div class="case-prose">
+          <ul>
+            <li>Watermarked Logstash JDBC extraction querying only rows modified since the previous checkpoint on a 3-minute schedule.</li>
+            <li>Deterministic document IDs and explicit Elasticsearch index mappings so retries remain idempotent and aggregations stay type-safe.</li>
+            <li>Backfill scripts for historical partitions covering 3 to 5 years of operational data without throttling live traffic.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Evaluation and results</h2>
+        <div class="case-prose">
+          <p>Analytical dashboards and multi-year search queries moved completely off the transactional PostgreSQL instance, eliminating reporting-induced contention during peak hours while keeping data fresh within 3 minutes.</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>What I would do next</h2>
+        <div class="case-prose">
+          <p>Transition from timestamp polling to logical replication (Debezium CDC) to capture hard deletes automatically and reduce sync lag below 10 seconds.</p>
+        </div>
+      </section>
+
+      <nav class="case-pager" aria-label="Case study navigation">
+        <a href="case-study-plantscientist.html">← Previous: PlantScientist</a>
+        <a href="index.html#work">Back to selected work →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Paramjeet Rout</span>
+        <div class="footer-links">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="about.html">About</a>
+          <a href="Paramjeet_rout(01).pdf" download>Resume</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

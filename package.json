@@ -1,0 +1,16 @@
+{
+  "name": "paramjeet-rout-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check server-utils.js && node --check craft-section.js && node --check projects-utils.js && node --check projects-showcase.js",
+    "lint": "node --check server.js && node --check server-utils.js && node --check theme.js && node --check craft-section.js && node --check projects-utils.js && node --check projects-showcase.js",
+    "test": "node --test server-utils.test.js projects-utils.test.js craft-section.test.js bottom-sections.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

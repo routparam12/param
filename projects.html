@@ -1,198 +1,80 @@
-<!-- param/projects.html -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta charset="UTF-8">
-  <meta name="description" content="Projects and experience from Paramjeet Rout across production RAG, fraud detection, exam generation, analytics, and automation.">
-  <meta name="theme-color" content="#11110f">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Projects - Paramjeet Rout">
-  <meta property="og:description" content="Selected Generative AI, applied ML, and analytics projects from Paramjeet Rout.">
-  <meta property="og:image" content="og-card.png">
-  <meta property="og:url" content="https://routparam12.github.io/param/projects.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Projects - Paramjeet Rout">
-  <meta name="twitter:description" content="Selected Generative AI, applied ML, and analytics projects from Paramjeet Rout.">
-  <meta name="twitter:image" content="og-card.png">
-  <title>Projects & Experience - Paramjeet Rout</title>
-  <link rel="icon" type="image/png" href="love.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="description" content="Selected case studies by Paramjeet Rout, Data Scientist — GenAI & ML Systems." />
+  <meta name="theme-color" content="#0B0C0E" />
+  <title>Selected Work | Paramjeet Rout</title>
+  <link rel="icon" type="image/png" href="love.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script defer src="theme.js"></script>
 </head>
-
-<body data-page="projects">
+<body data-page="work">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div id="nav-placeholder"></div>
 
-  <main>
-    <header class="page-header">
-      <h1>Projects &amp; Experience</h1>
-    </header>
+  <main id="main-content" class="article-wrap">
+    <div class="container">
+      <a class="back-link" href="index.html">← Back to home</a>
 
-    <div class="card-grid">
+      <header class="article-header">
+        <span class="section-label">Selected work</span>
+        <h1>Case studies</h1>
+        <p>Four production and applied ML systems with architecture diagrams, constraints, and evaluation results.</p>
+      </header>
 
-      <div class="info-card span-2">
-        <h3>Dora.ChatBot (SurveySenseAI)</h3>
-        <p class="card-meta">FastAPI · LangChain · LangGraph · Hugging Face · FAISS · Redis · PostgreSQL · Docker · Azure Pipelines · Oct – Dec 2025
-          <a href="https://github.com/routparam12/Dora.ChatBot" class="project-link" target="_blank" rel="noreferrer">[GitHub]</a>
-        </p>
-        <p><strong>What it is:</strong> A full-stack Generative AI customer support platform with multi-agent orchestration via LangGraph and FAISS vector retrieval.</p>
-        <p><strong>Architecture:</strong> Unified LLM abstraction layer (OpenAI GPT + Gemini) with model fallback and zero-downtime switching; 9-type persistent memory (short-term, long-term, entity, fact, preference, procedural, episodic, semantic, working) stored via SQLAlchemy ORM with Alembic migrations.</p>
-        <p><strong>Production-ready:</strong> Redis caching for fast short-term recall, multi-source ingestion (PDF, DOCX, email-to-JSON, text-to-JSON), Dockerized service, Azure CI/CD, JWT authentication.</p>
-      </div>
-
-      <div class="info-card">
-        <h3>PaperShield</h3>
-        <p class="card-meta">FastAPI · LangGraph · LlamaIndex · ChromaDB · Gemini API · Apr 2026 – Ongoing
-          <a href="https://github.com/routparam12/PaperShield-AI-Exam-Engine-for-Leak-Proof-Assessments" class="project-link" target="_blank" rel="noreferrer">[GitHub]</a>
-        </p>
-        <p><strong>Problem:</strong> Exam paper leaks — a structural weakness in fixed question banks.</p>
-        <p><strong>Solution:</strong> MCQs generated dynamically from syllabus PDFs at exam time via LlamaIndex + ChromaDB RAG; questions are never stored.</p>
-        <p><strong>Details:</strong> LangGraph-orchestrated exam flow with paginated delivery, shuffle logic, admin-only ingestion, and role-based access — built for JEE/NEET/State PSC scale.</p>
-      </div>
-
-      <div class="info-card">
-        <h3>Fraud User Detection System</h3>
-        <p class="card-meta">Python · Scikit-learn · Fuzzy Logic · MLflow · Streamlit · Feb – Apr 2026</p>
-        <p><strong>Problem:</strong> Duplicate and high-risk accounts hiding in call data.</p>
-        <p><strong>Approach:</strong> Fuzzy matching (phonetic + edit-distance scoring) combined with Decision Tree classification; feature engineering on email similarity, IP geolocation, browser fingerprinting, and behavioural signals.</p>
-        <p><strong>Results:</strong> <span class="metric-highlight">70% precision</span> (7/10 flagged accounts confirmed fraud); tracked via MLflow, monitored via a Streamlit dashboard. Deployed on Azure — not publicly available.</p>
-      </div>
-
-      <div class="info-card span-2">
-        <h3>Generative AI Engineer / Data Analyst</h3>
-        <p class="card-meta">Unimrkt Response LLP, Gurugram (Hybrid) · Oct 2025 – Present</p>
-        <ul>
-          <li>Architecting a production RAG chatbot upgrade — replacing static replies with a multi-agent pipeline (LangChain + LangGraph) that retrieves context from live relational databases and JSON sources via FAISS before response generation.</li>
-          <li>Delivered a fraud detection system using fuzzy matching and Decision Tree classification (scikit-learn), achieving <span class="metric-highlight">70% precision</span>, tracked via MLflow for experiment versioning and evaluation.</li>
-          <li>Iterated on token optimisation, chunk sizing, and retrieval thresholds to balance LLM accuracy and API cost in production.</li>
-          <li>Designed an OLTP-to-OLAP architecture — PostgreSQL ingested into Elasticsearch via Logstash ETL with <span class="metric-highlight">3-minute incremental refresh</span>, enabling 3-5 years of warehouse-scale analysis without impacting production load.</li>
-        </ul>
-      </div>
-
-      <div class="info-card span-2">
-        <h3>Data Scientist Associate</h3>
-        <p class="card-meta">Tech Mahindra, Ahmedabad · March 2024 – May 2025</p>
-        <ul>
-          <li>Developed workflow automation for PDF parsing, metadata extraction, and data cleaning pipelines using Python and Azure Functions.</li>
-          <li>Implemented role-based access retrieval for sensitive documents using JWT authentication and FastAPI middleware.</li>
-          <li>Integrated OpenAI, Gemini, and Together AI into a unified abstraction layer enabling model fallback and cost-optimized inference.</li>
-          <li>Designed internal dashboards for usage analytics, retrieval accuracy, and latency monitoring using Streamlit and MLflow.</li>
-          <li>Automated XML test report processing with Python and PowerShell, cutting compilation time from 4 hours to <span class="metric-highlight">1 hour</span> (~15+ hours saved per week collectively).</li>
-          <li>Reduced manual reporting effort by <span class="metric-highlight">30%</span> through optimised DAX measures and data models.</li>
-        </ul>
-      </div>
-
-    </div>
-
-    <section class="generated-projects" aria-labelledby="generated-projects-title">
-      <div class="generated-projects-heading">
-        <p class="section-label">New from GitHub</p>
-        <div>
-          <h2 id="generated-projects-title">Recent public work, automatically kept current.</h2>
-          <p>Projects created after September 2026 are reviewed from their README and added here. The portfolio layout stays hand-crafted.</p>
+      <div class="about-list">
+        <div class="about-row">
+          <div>
+            <strong><a href="case-study-surveysense.html">SurveySenseAI</a></strong>
+            <div class="about-row-sub">Router-based modular RAG on LangGraph with guardrails, PgVector hybrid retrieval, Redis session cache, and RAGAS evaluation.</div>
+          </div>
+          <span class="about-row-date">LangGraph · PgVector</span>
+        </div>
+        <div class="about-row">
+          <div>
+            <strong><a href="case-study-fraud-detection.html">Fraud User Detection V2</a></strong>
+            <div class="about-row-sub">PyTorch classifier trained on 32k labelled accounts scoring 500 to 800 daily signups against 2M+ users, tracked with MLflow.</div>
+          </div>
+          <span class="about-row-date">PyTorch · MLflow</span>
+        </div>
+        <div class="about-row">
+          <div>
+            <strong><a href="case-study-plantscientist.html">PlantScientist</a></strong>
+            <div class="about-row-sub">Multimodal plant-disease app with YOLO plus fine-tuned classifier (88% accuracy, 200+ classes), Sarvam and Whisper voice, FastAPI, and Langfuse.</div>
+          </div>
+          <span class="about-row-date">YOLO · FastAPI</span>
+        </div>
+        <div class="about-row">
+          <div>
+            <strong><a href="case-study-oltp-olap.html">OLTP-to-OLAP pipeline</a></strong>
+            <div class="about-row-sub">PostgreSQL to Elasticsearch incremental ingestion via Logstash isolating analytical reporting from transactional writes.</div>
+          </div>
+          <span class="about-row-date">PostgreSQL · Logstash</span>
         </div>
       </div>
-      <div class="generated-projects-grid">
-        <!-- GENERATED_GITHUB_PROJECTS_START -->
-<article class="generated-project-card">
-  <p class="generated-project-index">01 / Project</p><h3>Veloura</h3>
-  <p class="generated-project-tagline">Veloura</p><p>Veloura</p>
-  
-  <p class="generated-project-tech">TYPESCRIPT</p>
-  <a class="project-link" href="https://github.com/routparam12/Veloura" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">02 / Project</p><h3>NyaySahayak</h3>
-  <p class="generated-project-tagline">NyaySahayak</p><p>NyaySahayak</p>
-  
-  <p class="generated-project-tech">TYPESCRIPT</p>
-  <a class="project-link" href="https://github.com/routparam12/NyaySahayak" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">03 / Project</p><h3>Yaadgaar</h3>
-  <p class="generated-project-tagline">Yaadgaar streams weddings and other ceremonies live for guests who couldn&#x27;t attend, saves every ceremony forever as a replayable archive, pu</p><p>Yaadgaar streams weddings and other ceremonies live for guests who couldn&#x27;t attend, saves every ceremony forever as a replayable archive, puts a QR code on the invitation card that opens the event, and turns the couple&#x27;s photos (uploaded, or pulled from Google Drive/Dropbox) into a page-flip digital wedding album.</p>
-  
-  <p class="generated-project-tech">TYPESCRIPT</p>
-  <a class="project-link" href="https://github.com/routparam12/Yaadgaar" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">04 / Project</p><h3>Prism</h3>
-  <p class="generated-project-tagline">a fine-tuning service</p><p>a fine-tuning service</p>
-  
-  <p class="generated-project-tech">JAVASCRIPT</p>
-  <a class="project-link" href="https://github.com/routparam12/Prism" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">05 / Project</p><h3>Live-Shadi</h3>
-  <p class="generated-project-tagline">A public GitHub project.</p><p>A public GitHub project.</p>
-  
-  <p class="generated-project-tech">GITHUB PROJECT</p>
-  <a class="project-link" href="https://github.com/routparam12/Live-Shadi" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">06 / Project</p><h3>FaceRem</h3>
-  <p class="generated-project-tagline">FaceAttend (FaceRem)</p><p>FaceAttend (FaceRem)</p>
-  
-  <p class="generated-project-tech">KOTLIN</p>
-  <a class="project-link" href="https://github.com/routparam12/FaceRem" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">07 / Project</p><h3>plants</h3>
-  <p class="generated-project-tagline">A public GitHub project.</p><p>A public GitHub project.</p>
-  
-  <p class="generated-project-tech">GITHUB PROJECT</p>
-  <a class="project-link" href="https://github.com/routparam12/plants" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">08 / Project</p><h3>Facedetect</h3>
-  <p class="generated-project-tagline">Face Detection – YuNet (OpenCV 5) + optional Haar + optional YOLO Goal: Detect whether a face is present in the camera feed.</p><p>Face Detection – YuNet (OpenCV 5) + optional Haar + optional YOLO Goal: Detect whether a face is present in the camera feed.</p>
-  
-  <p class="generated-project-tech">PYTHON</p>
-  <a class="project-link" href="https://github.com/routparam12/Facedetect" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">09 / Project</p><h3>Plant-Scienctist</h3>
-  <p class="generated-project-tagline">AI-powered multilingual plant pathology diagnosis, voice-first agronomy assistant, and crop lifecycle tracking platform across Web and Mobil</p><p>AI-powered multilingual plant pathology diagnosis, voice-first agronomy assistant, and crop lifecycle tracking platform across Web and Mobile.</p>
-  
-  <p class="generated-project-tech">ADK-GOOGLE · DIAGNOSTICS · DOCKER · FASTAPI · GEMINI-API · IMAGEDETECTION · LLM-EVALUATION · PLANTDISEASECLASSIFICATION</p>
-  <a class="project-link" href="https://github.com/routparam12/Plant-Scienctist" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">10 / Project</p><h3>Learning-with-Bittu</h3>
-  <p class="generated-project-tagline">Learning</p><p>Learning</p>
-  
-  <p class="generated-project-tech">JAVASCRIPT</p>
-  <a class="project-link" href="https://github.com/routparam12/Learning-with-Bittu" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">11 / Project</p><h3>FaceInsight</h3>
-  <p class="generated-project-tagline">FastAPI backend for a face-recognition attendance system.</p><p>FastAPI backend for a face-recognition attendance system.</p>
-  
-  <p class="generated-project-tech">PYTHON</p>
-  <a class="project-link" href="https://github.com/routparam12/FaceInsight" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">12 / Project</p><h3>MachineLearning-with-Bittu</h3>
-  <p class="generated-project-tagline">A playable machine-learning primer in Astro, in the style of The Evolution of Trust: you can&#x27;t read your way forward, you have to beat the m</p><p>A playable machine-learning primer in Astro, in the style of The Evolution of Trust: you can&#x27;t read your way forward, you have to beat the mini-game in each chapter to unlock the next one. Bittu is the pet in the corner.</p>
-  
-  <p class="generated-project-tech">CLASSIFICATION · MACHINE-LEARNING · REGRESSION · SUPERVISED-LEARNING · UNSUPERVISED-LEARNING</p>
-  <a class="project-link" href="https://github.com/routparam12/MachineLearning-with-Bittu" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<article class="generated-project-card">
-  <p class="generated-project-index">13 / Project</p><h3>Searching-sorting</h3>
-  <p class="generated-project-tagline">you type in your own array and press Next to walk an algorithm one move at a time. Hootie, the bespectacled owl, stands over the array — she</p><p>you type in your own array and press Next to walk an algorithm one move at a time. Hootie, the bespectacled owl, stands over the array — she walks to whichever index the algorithm is looking at and explains the reason for every move.</p>
-  
-  <p class="generated-project-tech">SEARCHING-ALGORITHMS · SORTING-ALGORITHMS</p>
-  <a class="project-link" href="https://github.com/routparam12/Searching-sorting" target="_blank" rel="noreferrer">Open project ↗</a>
-</article>
-<!-- GENERATED_GITHUB_PROJECTS_END -->
-      </div>
-    </section>
+
+      <p class="work-more">
+        <a href="https://github.com/routparam12" target="_blank" rel="noreferrer">More projects on GitHub →</a>
+      </p>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Paramjeet Rout</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="Paramjeet_rout(01).pdf" download>Resume</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
