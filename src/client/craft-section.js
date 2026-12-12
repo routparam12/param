@@ -3,13 +3,16 @@
  * Edit metrics, copy, tech stacks, or links directly inside CRAFT_CONFIG below.
  */
 
+const SHOW_CRAFT_QUOTE_ATTRIBUTION = false;
+const SHOW_TECH_MARQUEE_ANIMATION = false;
+
 export const CRAFT_CONFIG = {
-  eyebrow: 'THE PORTFOLIO ARCHITECTURE',
-  title: 'THE CRAFT',
-  subtitle: 'HOW I BUILD FOR PRODUCTION',
+  eyebrow: 'Craft',
+  title: 'The craft',
+  subtitle: 'How I build for production',
   leadLines: [
-    'ENGINEERING ARCHITECTURE — Clear enough for learners to follow.',
-    'Concrete enough for staff engineers to audit.',
+    'How I approach data, GenAI and reporting work.',
+    '',
   ],
   headerMetrics: [
     // TODO: verify exact total tenure if counting pre-graduation internships alongside Mar 2024–Present industry roles
@@ -17,19 +20,19 @@ export const CRAFT_CONFIG = {
     { value: '17', label: 'Curated & Live Builds' },
   ],
   headerActions: [
-    { label: 'View Selected Work', arrow: '↓', href: '#projects', external: false },
-    { label: '1:1 Mentorship', arrow: '↓', href: '#contact-mentorship', external: false },
-    { label: 'Say Hello', arrow: '↗', href: 'mailto:routparamjeet@gmail.com', external: false },
+    { label: 'View work', arrow: '↓', href: '#projects', external: false, hidden: false },
+    { label: '1:1 Mentorship', arrow: '↓', href: '#contact-mentorship', external: false, hidden: true },
+    { label: 'Say Hello', arrow: '↗', href: 'mailto:routparamjeet@gmail.com', external: false, hidden: true },
   ],
   pillars: [
     {
       id: 'data-engineering',
       accent: 'cyan',
-      columnLabel: '01 // DATA ENGINEERING',
-      badge: '01 / DATA ENGINEERING',
+      columnLabel: 'Data engineering',
+      badge: 'Data engineering',
       title: 'From Raw Records to Reliable Pipelines',
       plainEnglish:
-        'Move live operational records into fast analytics stores continuously—without slowing down the apps customers use.',
+        'Move live operational records into fast analytics stores continuously, without slowing down the apps customers use.',
       underTheHood:
         'Decoupled OLTP-to-OLAP ingestion via PostgreSQL → Logstash → Elasticsearch with schema checks and isolated query load.',
       metricValue: '3 MIN',
@@ -40,24 +43,24 @@ export const CRAFT_CONFIG = {
     {
       id: 'generative-ai',
       accent: 'blue',
-      columnLabel: '02 // GENERATIVE AI & AGENTS',
-      badge: '02 / GENERATIVE AI',
+      columnLabel: 'Generative AI',
+      badge: 'Generative AI',
       title: 'Multi-Agent AI that Retrieves, Reasons & Responds',
       plainEnglish:
         'Ground LLM responses in live company data and run verification checks before an answer ever reaches the user.',
       underTheHood:
         'LangGraph state machines, hybrid FAISS/SQL retrieval, multi-provider fallback routing, and MLflow/RAGAS evaluation gates.',
-      metricValue: '70%',
-      metricCaption: 'verified fraud precision · MLflow tracked',
+      metricValue: 'Guardrails + RAGAS',
+      metricCaption: 'evaluation on every release',
       diagram: 'agents',
       tags: ['LangChain', 'LangGraph', 'FAISS', 'ChromaDB', 'MLflow', 'Scikit-learn', 'Gemini API', 'FastAPI', 'Redis'],
     },
     {
       id: 'analytics-bi',
       accent: 'violet',
-      columnLabel: '03 // REPORT BUILDING & ANALYTICS',
-      badge: '03 / ANALYTICS & BI',
-      title: 'Dashboards That Answer the Next Question',
+      columnLabel: 'Analytics & BI',
+      badge: 'Analytics & BI',
+      title: 'Self-serve dashboards for leadership',
       plainEnglish:
         'Replace brittle spreadsheets with self-serve executive views that refresh automatically and explain what changed.',
       underTheHood:
@@ -70,13 +73,13 @@ export const CRAFT_CONFIG = {
     {
       id: 'craft-ethos',
       accent: 'amber',
-      columnLabel: '04 // CRAFT, ETHOS & DELIVERY',
-      badge: '04 / CRAFT & ETHOS',
-      title: 'The Invisible Work That Matters',
+      columnLabel: 'Craft & ethos',
+      badge: 'Craft & ethos',
+      title: 'How I work',
       quote:
-        '“I care about the invisible work: clean data, honest evaluation, and tools people can actually trust.”',
+        'I care about the invisible work: clean data, honest evaluation, and tools people can actually trust.',
       quoteAuthor: 'PARAMJEET ROUT',
-      quoteRole: 'Data Scientist (GenAI)',
+      quoteRole: 'Data Scientist — GenAI & ML Systems',
       bridges: [
         {
           heading: 'For Students & Juniors',
@@ -88,13 +91,13 @@ export const CRAFT_CONFIG = {
         },
       ],
       closingHighlight: {
-        title: 'Builder First, Analyst Always',
-        body: 'Reverse-engineering bottlenecks into dependable, measurable AI systems—from first prototype to production.',
+        title: 'From prototype to production',
+        body: 'Reverse-engineering bottlenecks into dependable, measurable AI systems, from first prototype to production.',
       },
     },
   ],
   footer: {
-    pageTag: 'SECTION 02 // ARCHITECTURE & TECHNICAL STACK',
+    pageTag: 'Tech stack',
     summary: '63 tools & concepts across 6 engineering domains',
     ctaLabel: 'Jump to Projects & Live Demos ↓',
     ctaHref: '#projects',
@@ -307,7 +310,7 @@ function renderPillarCard(pillar) {
 
     return `
       <div class="craft-col">
-        <p class="craft-col-label">${escapeCraftHtml(pillar.columnLabel)}</p>
+        <p class="craft-col-label section-label">${escapeCraftHtml(pillar.columnLabel)}</p>
         <article class="craft-card craft-accent-${escapeCraftHtml(pillar.accent)}">
           <div class="craft-card-top">
             <span class="craft-tag">${escapeCraftHtml(pillar.badge)}</span>
@@ -316,7 +319,7 @@ function renderPillarCard(pillar) {
 
           <blockquote class="craft-quote-box">
             <p>${escapeCraftHtml(pillar.quote)}</p>
-            <div class="craft-quote-author">
+            <div class="craft-quote-author"${SHOW_CRAFT_QUOTE_ATTRIBUTION ? '' : ' hidden'}>
               <strong>— ${escapeCraftHtml(pillar.quoteAuthor)}</strong>
               <span>${escapeCraftHtml(pillar.quoteRole)}</span>
             </div>
@@ -341,7 +344,7 @@ function renderPillarCard(pillar) {
 
   return `
     <div class="craft-col">
-      <p class="craft-col-label">${escapeCraftHtml(pillar.columnLabel)}</p>
+      <p class="craft-col-label section-label">${escapeCraftHtml(pillar.columnLabel)}</p>
       <article class="craft-card craft-accent-${escapeCraftHtml(pillar.accent)}">
         <div class="craft-card-top">
           <span class="craft-tag">${escapeCraftHtml(pillar.badge)}</span>
@@ -461,15 +464,15 @@ export function renderTechMarquee(techStack = CRAFT_CONFIG.techStack) {
           `;
         })
         .join('');
-      return `${divider}${items}`;
+      return `<div class="marquee-category-row">${divider}<div class="marquee-category-items">${items}</div></div>`;
     })
     .join('');
 
   return `
-    <div class="marquee craft-marquee" aria-label="Full technical stack across languages, backend, GenAI, ML, data, and cloud">
+    <div class="marquee craft-marquee${SHOW_TECH_MARQUEE_ANIMATION ? '' : ' is-static-stack'}" aria-label="Full technical stack across languages, backend, GenAI, ML, data, and cloud">
       <div class="marquee-track">
         <div class="marquee-group">${groupItems}</div>
-        <div class="marquee-group" aria-hidden="true">${groupItems}</div>
+        <div class="marquee-group marquee-group-clone" aria-hidden="true">${groupItems}</div>
       </div>
     </div>
   `;
@@ -486,9 +489,16 @@ export function renderCraftMarkup(config = CRAFT_CONFIG) {
   const actionsMarkup = config.headerActions
     .map((a) => {
       const targetAttr = a.external ? ' target="_blank" rel="noreferrer"' : '';
-      return `<a class="craft-action-btn" href="${escapeCraftHtml(a.href)}"${targetAttr}><span>${escapeCraftHtml(a.label)}</span><span aria-hidden="true">${escapeCraftHtml(a.arrow)}</span></a>`;
+      const hiddenAttr = a.hidden ? ' hidden' : '';
+      const hiddenClass = a.hidden ? ' is-hidden-cta' : '';
+      return `<a class="craft-action-btn${hiddenClass}" href="${escapeCraftHtml(a.href)}"${targetAttr}${hiddenAttr}><span>${escapeCraftHtml(a.label)}</span><span aria-hidden="true">${escapeCraftHtml(a.arrow)}</span></a>`;
     })
     .join('');
+
+  const leadMarkup = (config.leadLines || [])
+    .filter(Boolean)
+    .map((line) => escapeCraftHtml(line))
+    .join('<br>');
 
   const pillarsMarkup = config.pillars.map(renderPillarCard).join('');
 
@@ -498,11 +508,11 @@ export function renderCraftMarkup(config = CRAFT_CONFIG) {
     <div class="craft-shell">
       <div class="craft-header">
         <div class="craft-header-left">
+          <p class="craft-eyebrow section-label">${escapeCraftHtml(config.eyebrow)}</p>
           <h2 class="craft-display-title" id="craft-section-title">${escapeCraftHtml(config.title)}</h2>
           <p class="craft-subheadline">${escapeCraftHtml(config.subtitle)}</p>
           <p class="craft-lead">
-            ${escapeCraftHtml(config.leadLines[0])}<br>
-            ${escapeCraftHtml(config.leadLines[1])}
+            ${leadMarkup}
           </p>
         </div>
 
@@ -522,9 +532,9 @@ export function renderCraftMarkup(config = CRAFT_CONFIG) {
 
       <div class="craft-bottombar">
         <div class="craft-bottom-left">
-          <span class="craft-page-tag">${escapeCraftHtml(config.footer.pageTag)}</span>
-          <span aria-hidden="true">•</span>
-          <span>${escapeCraftHtml(config.footer.summary)}</span>
+          <span class="craft-page-tag section-label">${escapeCraftHtml(config.footer.pageTag)}</span>
+          <span class="craft-bottom-meta-sep" aria-hidden="true">•</span>
+          <span class="craft-bottom-summary">${escapeCraftHtml(config.footer.summary)}</span>
         </div>
         <div class="craft-bottom-links">
           <a href="${escapeCraftHtml(config.footer.ctaHref)}">${escapeCraftHtml(config.footer.ctaLabel)}</a>

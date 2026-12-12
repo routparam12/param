@@ -9,8 +9,9 @@ import {
   findActiveProjectIndex,
   formatDisplayUrl,
   parseTechList,
+  prioritizeProjects,
   resolveLiveUrl,
-} from './projects-utils.js';
+} from '../src/client/projects-utils.js';
 
 test('dedupeDescription removes repeated truncated tagline prefixes', () => {
   assert.equal(dedupeDescription('Veloura', 'Veloura'), 'Veloura');
@@ -127,3 +128,33 @@ test('formatDisplayUrl strips protocol cleanly', () => {
     'plantscientist.vercel.app',
   );
 });
+
+test('prioritizeProjects puts SurveySenseAI first, live demos next, and preserves every project', () => {
+  const input = [
+    { id: 'fraud-detection', title: 'Fraud User Detection System', liveUrl: null },
+    { id: 'gh-veloura', title: 'Veloura', url: 'https://github.com/routparam12/Veloura', liveUrl: null },
+    { id: 'papershield', title: 'PaperShield', liveUrl: 'https://paper-shield-ai-exam-engine-for-lea.vercel.app/' },
+    { id: 'dora-chatbot', title: 'SurveySenseAI — Production RAG Assistant', liveUrl: null },
+    { id: 'gh-plant', title: 'Plant Scientist', url: 'https://github.com/routparam12/Plant-Scienctist' },
+    { id: 'nyay-flow', title: 'Nyay Flow', liveUrl: 'https://nyayflow.in/dashboard' },
+    { id: 'gh-prism', title: 'Prism', url: 'https://github.com/routparam12/Prism', liveUrl: null },
+  ];
+
+  const ordered = prioritizeProjects(input);
+  assert.equal(ordered.length, input.length);
+  assert.deepEqual(
+    ordered.map((p) => p.id),
+    [
+      'dora-chatbot',
+      'papershield',
+      'gh-plant',
+      'nyay-flow',
+      'fraud-detection',
+      'gh-veloura',
+      'gh-prism',
+    ],
+  );
+  // Does not mutate input
+  assert.equal(input[0].id, 'fraud-detection');
+});
+

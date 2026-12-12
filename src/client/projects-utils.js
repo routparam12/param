@@ -158,6 +158,41 @@ export function computeCategoryCounts(projects) {
 }
 
 /**
+ * Identifies the flagship SurveySenseAI project that should always appear first.
+ */
+export function isSurveySenseProject(project) {
+  if (!project) return false;
+  if (project.id === 'dora-chatbot') return true;
+  const label = `${project.title || ''} ${project.shortTitle || ''}`;
+  return /surveysenseai/i.test(label);
+}
+
+/**
+ * Orders projects without removing any item:
+ * 1. SurveySenseAI (Project 01)
+ * 2. Projects with a live demo URL (preserving relative order)
+ * 3. All remaining projects (preserving relative order)
+ */
+export function prioritizeProjects(projects) {
+  if (!Array.isArray(projects) || projects.length <= 1) {
+    return Array.isArray(projects) ? [...projects] : [];
+  }
+
+  return projects
+    .map((project, originalIndex) => {
+      let tier = 2;
+      if (isSurveySenseProject(project)) {
+        tier = 0;
+      } else if (resolveLiveUrl(project)) {
+        tier = 1;
+      }
+      return { project, tier, originalIndex };
+    })
+    .sort((a, b) => (a.tier !== b.tier ? a.tier - b.tier : a.originalIndex - b.originalIndex))
+    .map((entry) => entry.project);
+}
+
+/**
  * Filters projects by category id ('all' returns every project).
  */
 export function filterProjects(projects, categoryId) {

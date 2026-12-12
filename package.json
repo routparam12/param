@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check server-utils.js && node --check craft-section.js && node --check projects-utils.js && node --check projects-showcase.js",
-    "lint": "node --check server.js && node --check server-utils.js && node --check theme.js && node --check craft-section.js && node --check projects-utils.js && node --check projects-showcase.js",
-    "test": "node --test server-utils.test.js projects-utils.test.js craft-section.test.js bottom-sections.test.js"
+    "build": "node --check server.js && node --check src/server/server-utils.js && node --check src/server/agent-native.js && node --check src/data/portfolio-data.js && node --check actions/index.js && node --check src/client/craft-section.js && node --check src/client/projects-utils.js && node --check src/client/projects-showcase.js && node --check src/client/webmcp.js",
+    "lint": "node --check server.js && node --check src/server/server-utils.js && node --check src/server/agent-native.js && node --check src/data/portfolio-data.js && node --check actions/index.js && node --check src/client/theme.js && node --check src/client/craft-section.js && node --check src/client/projects-utils.js && node --check src/client/projects-showcase.js && node --check src/client/webmcp.js",
+    "test": "node --test tests/server-utils.test.js tests/projects-utils.test.js tests/craft-section.test.js tests/agent-native.test.js"
   },
   "dependencies": {
     "express": "^5.3.0"

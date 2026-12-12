@@ -1,48 +1,60 @@
-# Portfolio_param
+# Paramjeet Rout — Portfolio
 
-A personal portfolio website for showcasing a professional resume, skills, projects, and contact information.
+Personal portfolio for **Paramjeet Rout** (Data Scientist — GenAI & ML Systems), built with a clean modular structure and full **Agent-Native** cloud support so external AI agents (MCP, A2A, HTTP, WebMCP, and `llms.txt`) can query exact, verified portfolio data.
 
-## Files
+## Project Structure
 
-- `index.html` — Homepage with a brief introduction and navigation.
-- `about.html` — About section with personal background.
-- `projects.html` — Portfolio of completed projects.
-- `hobbies.html` — Personal interests and hobbies.
-- `style.css` — Site styling and layout rules.
-- `theme.js` — Dark/light theme toggle behavior.
+```text
+/
+├── index.html                    # Main portfolio page
+├── about.html                    # About, education & certifications
+├── projects.html                 # Selected case studies archive
+├── hobbies.html                  # Interests & technical writing
+├── server.js                     # Express server entry point
+│
+├── actions/                      # Agent-Native single-source-of-truth actions
+│   ├── index.js                  # Shared registry, schema validation & dispatcher
+│   ├── get-profile.js            # Bio, headline, location, education, certs
+│   ├── list-projects.js          # All 17 prioritized projects (filterable)
+│   ├── get-project.js            # Single project deep-dive & links
+│   ├── get-experience.js         # Roles, metrics & work history
+│   ├── get-skills.js             # 4 craft pillars & 63 grouped technologies
+│   ├── get-contact.js            # Email, resume URL, socials & mentorship info
+│   └── ask-portfolio.js          # Fact-grounded structured portfolio Q&A
+│
+├── src/
+│   ├── data/portfolio-data.js    # Canonical portfolio facts shared across all actions
+│   ├── client/                   # Browser JavaScript (theme, craft, projects, WebMCP)
+│   ├── server/                   # Path allowlist & Agent-Native protocol adapter
+│   └── styles/style.css          # Portfolio stylesheet (dark & light mode)
+│
+├── pages/case-studies/           # Deep-dive HTML case studies
+├── public/                       # Static assets, portraits, logos, resume PDF & OG cards
+├── data/                         # Auto-synced GitHub project metadata
+├── partials/                     # Shared HTML header partial
+├── scripts/                      # GitHub repo sync automation
+└── tests/                        # Unit & integration tests (node:test)
+```
 
-## Usage
+## Agent-Native Cloud Interface
 
-1. Open `index.html` in a web browser.
-2. Navigate between pages using the site menu.
-3. Use the theme switcher to toggle light and dark modes.
+Every capability in `actions/` is exposed across all Agent-Native surfaces using one shared registry:
 
-## Notes
+| Surface | Endpoint | Purpose |
+| --- | --- | --- |
+| **MCP Server (Streamable HTTP)** | `POST /mcp` | Connect Claude, ChatGPT MCP, Cursor, Claude Code, or Codex (`initialize` → `tools/list` → `tools/call`) |
+| **Fetch-first MCP Catalog** | `GET /.well-known/mcp.json` | Machine-readable tool catalog with schemas |
+| **Direct Tool Call** | `POST /mcp/tool/:name` | Call any action directly via JSON |
+| **A2A Agent Card** | `GET /.well-known/agent-card.json` | Agent-to-Agent discovery metadata (alias: `/.well-known/agent.json`) |
+| **A2A JSON-RPC** | `POST /_agent-native/a2a` | Agent-to-Agent task execution (`message/send`, alias: `POST /a2a`) |
+| **HTTP Actions API** | `GET /actions` · `GET/POST /actions/:name` | Call any action from curl, scripts, or integrations |
+| **WebMCP (Browser Tools)** | `document.modelContext` / `navigator.modelContext` | Page-local tool registration for browser agents |
+| **LLM Dossier** | `GET /llms.txt` · `GET /llms-full.txt` | Plain Markdown summary & full verified portfolio record |
 
-- This is a static website built with HTML, CSS, and JavaScript.
-- Customize the content and styling to match your personal branding.
+## Scripts
 
-## Automatic GitHub project cards
-
-`.github/workflows/sync-projects.yml` checks this account's public repositories
-every third calendar day. Eligible repositories created after `activation_cutoff` are
-added to the Projects page newest-first. Forks, archived/private repositories,
-and repositories carrying the `portfolio-hidden` topic are excluded.
-
-Copilot only produces small, validated metadata from a README; Python renders
-the HTML, so the model cannot alter the site's layout. If Copilot is unavailable
-or returns invalid JSON, the workflow produces a metadata-only fallback card.
-
-### One-time setup
-
-Create a fine-grained token owned by `routparam12` with **Account → Copilot
-Requests** permission and public-repository access. Store it as the Actions
-secret `COPILOT_GITHUB_TOKEN`, then manually run **Sync portfolio projects**.
-
-### API-key provider later
-
-Set `summary_provider` to `api` in `data/portfolio-sync.json`, add an Actions
-secret named `PORTFOLIO_AI_API_KEY`. The existing `api_provider` block accepts
-an OpenAI-compatible endpoint/model, so discovery, validation, caching, and
-HTML rendering need no changes.
-
+```bash
+npm start       # Start Express server on port 3000
+npm test        # Run all unit & Agent-Native protocol tests
+npm run lint    # Syntax-check server, actions, data, and client modules
+```

@@ -8,8 +8,13 @@ import {
   findActiveProjectIndex,
   formatDisplayUrl,
   parseTechList,
+  prioritizeProjects,
   resolveLiveUrl,
 } from './projects-utils.js';
+
+const HIDDEN_FILTER_CATEGORIES = new Set(['python', 'contributor']);
+const SHOW_FILTER_COUNTS = false;
+const INITIAL_VISIBLE_COUNT = 9;
 
 const CURATED_SELECTED_PROJECTS = [
   {
@@ -17,8 +22,8 @@ const CURATED_SELECTED_PROJECTS = [
     source: 'selected',
     badge: 'SELECTED WORK · 2025',
     shortLabel: 'SELECTED WORK',
-    title: 'Dora.ChatBot — Multi-Agent RAG Platform',
-    shortTitle: 'Dora.ChatBot',
+    title: 'SurveySenseAI — Production RAG Assistant',
+    shortTitle: 'SurveySenseAI',
     description:
       'A production Generative AI platform with 9-type persistent memory, multi-agent orchestration via LangGraph, Redis caching, and Azure CI/CD.',
     tech: ['LangChain', 'LangGraph', 'FAISS', 'Redis', 'Azure'],
@@ -42,7 +47,7 @@ const CURATED_SELECTED_PROJECTS = [
     shortTitle: 'PaperShield',
     role: 'Backend & LLM Integration',
     description:
-      'An AI exam engine that structurally eliminates paper leaks — MCQs are generated dynamically at exam time from syllabus PDFs and never stored.',
+      'An AI exam engine that structurally eliminates paper leaks. MCQs are generated dynamically at exam time from syllabus PDFs and never stored.',
     tech: ['LlamaIndex', 'ChromaDB', 'Gemini API', 'FastAPI'],
     url: 'https://github.com/routparam12/PaperShield-AI-Exam-Engine-for-Leak-Proof-Assessments',
     liveUrl: 'https://paper-shield-ai-exam-engine-for-lea.vercel.app/',
@@ -68,11 +73,11 @@ const CURATED_SELECTED_PROJECTS = [
     url: 'https://github.com/routparam12/SimilarAccountdetection.ML',
     liveUrl: null,
     visualKind: 'ml',
-    metric: '70% Production Precision',
+    metric: '0.82 PR-AUC (vs 0.61 baseline)',
     highlights: [
       'Phonetic & edit-distance entity resolution across user records',
-      'Decision Tree classifier reaching 70% production precision',
-      'MLflow experiment tracking with an interactive Streamlit risk monitor',
+      'Decision Tree classifier tracked in MLflow across production evaluations',
+      'Interactive Streamlit risk monitor for analysts',
     ],
   },
 ];
@@ -88,7 +93,7 @@ const CONTRIBUTOR_PROJECTS = [
     shortTitle: 'Nyay Flow',
     role: 'Backend + Agent orchestration + Answer relevancy check',
     description:
-      'Voice-first AI legal drafting platform for Indian advocates grounded in BNS and BNSS — contributed backend services, multi-step agent orchestration, and automated answer relevancy checks.',
+      'Voice-first AI legal drafting platform for Indian advocates grounded in BNS and BNSS. Contributed backend services, multi-step agent orchestration, and automated answer relevancy checks.',
     tech: ['Backend', 'Agent Orchestration', 'Answer Relevancy Check', 'LLM Integration'],
     url: 'https://github.com/codervivek5/Nyay-Flow',
     liveUrl: 'https://nyayflow.in/dashboard',
@@ -113,7 +118,7 @@ const CONTRIBUTOR_PROJECTS = [
     shortTitle: 'Vasundhara Biofibers',
     role: 'Backend',
     description:
-      'IIT Kanpur & IIT BHU incubated sustainable biofiber packaging platform turning agricultural waste into biodegradable packaging — contributed backend engineering and API services.',
+      'IIT Kanpur & IIT BHU incubated sustainable biofiber packaging platform turning agricultural waste into biodegradable packaging. Contributed backend engineering and API services.',
     tech: ['Backend', 'API Services', 'Web Platform'],
     url: null,
     liveUrl: 'https://www.vasundharabiofibers.com/',
@@ -137,7 +142,7 @@ const CONTRIBUTOR_PROJECTS = [
     shortTitle: 'VigyBag',
     role: 'Backend',
     description:
-      'Sustainable e-commerce marketplace connecting Indian artisans with eco-conscious shoppers — contributed backend services and server-side workflows.',
+      'Sustainable e-commerce marketplace connecting Indian artisans with eco-conscious shoppers. Contributed backend services and server-side workflows.',
     tech: ['Backend', 'Commerce APIs', 'Web Platform'],
     url: null,
     liveUrl: 'https://vigybag.in/',
@@ -223,7 +228,7 @@ function readSyncedGitHubProjects(container) {
       const description =
         curated.description ||
         (rawDescription.toLowerCase() === rawTitle.toLowerCase() || rawDescription.toLowerCase() === 'learning'
-          ? `Open-source ${rawTitle} repository — source code and architecture available on GitHub.`
+          ? `Open-source ${rawTitle} repository. Source code and architecture available on GitHub.`
           : sentenceCase(rawDescription));
       const techText = card.querySelector('.generated-project-tech')?.textContent?.trim() || 'GITHUB PROJECT';
       const tech = parseTechList(techText).map((token) =>
@@ -270,131 +275,24 @@ function readSyncedGitHubProjects(container) {
 
 function renderRichMockup(project) {
   const tagsMarkup = (project.tech || [])
-    .slice(0, 4)
+    .slice(0, 5)
     .map((t) => `<span class="ps-art-tag">${escapeHtml(t)}</span>`)
     .join('');
 
-  if (project.visualKind === 'rag') {
-    return `
-      <div class="ps-stage-canvas ps-canvas-rag">
-        <div class="ps-canvas-grid" aria-hidden="true"></div>
-        <div class="ps-app-topbar">
-          <div class="ps-app-brand"><span class="ps-app-logo">D</span><strong>Dora.ChatBot</strong></div>
-          <span class="ps-canvas-pill">${escapeHtml(project.metric)}</span>
-        </div>
-        <div class="ps-rag-workspace" aria-hidden="true">
-          <div class="ps-rag-sidebar">
-            <span class="ps-mini-label">AGENT GRAPH</span>
-            <div class="ps-mini-step is-done"><i></i>Query Router</div>
-            <div class="ps-mini-step is-done"><i></i>FAISS Vector Recall</div>
-            <div class="ps-mini-step is-active"><i></i>9-Type Memory Sync</div>
-            <div class="ps-mini-step"><i></i>LLM Verification</div>
-          </div>
-          <div class="ps-rag-chat">
-            <div class="ps-bubble ps-bubble-user">Query live customer records with persistent memory context</div>
-            <div class="ps-bubble ps-bubble-ai">
-              <span class="ps-bubble-tag">LangGraph · Redis Cache</span>
-              <p>Routes across PostgreSQL and FAISS vector indices with 9-type memory recall and multi-provider fallback.</p>
-            </div>
-          </div>
-        </div>
-        <div class="ps-canvas-footer">
-          <h4>${escapeHtml(project.shortTitle)}</h4>
-          <div class="ps-art-tags">${tagsMarkup}</div>
-        </div>
-      </div>
-    `;
-  }
+  const oneLineDesc = String(project.description || '').split(/(?<=[.!?])\s+/)[0] || project.description || '';
+  const targetUrl = project.liveUrl || project.url;
+  const displayUrl = targetUrl ? formatDisplayUrl(targetUrl, project.shortTitle) : '';
 
-  if (project.visualKind === 'exam') {
-    return `
-      <div class="ps-stage-canvas ps-canvas-exam">
-        <div class="ps-canvas-grid" aria-hidden="true"></div>
-        <div class="ps-app-topbar">
-          <div class="ps-app-brand"><span class="ps-app-logo">P</span><strong>PaperShield Engine</strong></div>
-          <span class="ps-canvas-pill">${escapeHtml(project.metric)}</span>
-        </div>
-        <div class="ps-exam-mock" aria-hidden="true">
-          <div class="ps-exam-row"><span>01 · Syllabus PDF Ingestion</span><b>Chunked &amp; Indexed</b></div>
-          <div class="ps-exam-row"><span>02 · ChromaDB Semantic Retrieval</span><b>Grounded</b></div>
-          <div class="ps-exam-row is-highlight"><span>03 · Live Exam Question Synthesis</span><b>0 Stored Banks</b></div>
-        </div>
-        <div class="ps-canvas-footer">
-          <h4>${escapeHtml(project.shortTitle)}</h4>
-          <div class="ps-art-tags">${tagsMarkup}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  if (project.visualKind === 'ml') {
-    // Verified precision figure (70%); avoid unverified decimals or synthetic scores
-    return `
-      <div class="ps-stage-canvas ps-canvas-ml">
-        <div class="ps-canvas-grid" aria-hidden="true"></div>
-        <div class="ps-app-topbar">
-          <div class="ps-app-brand"><span class="ps-app-logo">F</span><strong>Fraud Risk Monitor</strong></div>
-          <span class="ps-canvas-pill">${escapeHtml(project.metric)}</span>
-        </div>
-        <div class="ps-ml-panel" aria-hidden="true">
-          <div class="ps-ml-kpis">
-            <div><small>PRECISION</small><strong>70%</strong></div>
-            <div><small>PIPELINE</small><strong>Fuzzy + Tree</strong></div>
-            <div><small>TRACKER</small><strong>MLflow</strong></div>
-          </div>
-          <div class="ps-bars-mock">
-            <span style="--bh:38%"></span>
-            <span style="--bh:54%"></span>
-            <span style="--bh:46%"></span>
-            <span style="--bh:74%"></span>
-            <span style="--bh:66%"></span>
-            <span style="--bh:88%"></span>
-            <span style="--bh:72%"></span>
-          </div>
-        </div>
-        <div class="ps-canvas-footer">
-          <h4>${escapeHtml(project.shortTitle)}</h4>
-          <div class="ps-art-tags">${tagsMarkup}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  if (project.visualKind === 'vision') {
-    return `
-      <div class="ps-stage-canvas ps-canvas-vision">
-        <div class="ps-canvas-grid" aria-hidden="true"></div>
-        <div class="ps-app-topbar">
-          <div class="ps-app-brand"><span class="ps-app-logo">CV</span><strong>${escapeHtml(project.shortTitle)}</strong></div>
-          <span class="ps-canvas-pill">${escapeHtml(project.metric)}</span>
-        </div>
-        <div class="ps-vision-frame" aria-hidden="true">
-          <div class="ps-vision-box">
-            <span class="ps-corner tl"></span><span class="ps-corner tr"></span>
-            <span class="ps-corner bl"></span><span class="ps-corner br"></span>
-            <span class="ps-vision-label">YUNET · OPENCV / YOLO</span>
-          </div>
-          <p class="ps-vision-desc">${escapeHtml(project.description)}</p>
-        </div>
-        <div class="ps-canvas-footer">
-          <div class="ps-art-tags">${tagsMarkup}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  const repoSlug = formatDisplayUrl(project.liveUrl || project.url, project.shortTitle);
   return `
-    <div class="ps-stage-canvas ps-canvas-${escapeHtml(project.visualKind)}">
-      <div class="ps-canvas-grid" aria-hidden="true"></div>
-      <div class="ps-app-topbar">
-        <div class="ps-app-brand"><span class="ps-app-logo">${escapeHtml(project.shortTitle.charAt(0).toUpperCase())}</span><strong>${escapeHtml(project.shortTitle)}</strong></div>
-        <span class="ps-canvas-pill">${escapeHtml(project.metric)}</span>
+    <div class="ps-stage-canvas ps-clean-preview-card">
+      <div class="ps-clean-card-head">
+        <span class="ps-clean-kicker">${escapeHtml(project.shortLabel || 'Project')}</span>
+        ${project.metric ? `<span class="ps-canvas-pill">${escapeHtml(project.metric)}</span>` : ''}
       </div>
-      <div class="ps-repo-preview">
-        <p class="ps-repo-path">${escapeHtml(repoSlug)}</p>
-        <h4>${escapeHtml(project.title)}</h4>
-        <p class="ps-repo-summary">${escapeHtml(project.description)}</p>
+      <div class="ps-clean-card-body">
+        <h4 class="ps-clean-title">${escapeHtml(project.title)}</h4>
+        <p class="ps-clean-desc">${escapeHtml(oneLineDesc)}</p>
+        ${displayUrl ? `<p class="ps-clean-url">${escapeHtml(displayUrl)}</p>` : ''}
       </div>
       <div class="ps-canvas-footer">
         <div class="ps-art-tags">${tagsMarkup}</div>
@@ -409,17 +307,18 @@ function initProjectShowcase() {
   if (!root || !sourceContainer) return;
 
   const githubProjects = readSyncedGitHubProjects(sourceContainer);
-  const allProjects = [
+  const allProjects = prioritizeProjects([
     ...CURATED_SELECTED_PROJECTS,
     ...CONTRIBUTOR_PROJECTS,
     ...githubProjects,
-  ].map((project) => ({
+  ]).map((project) => ({
     ...project,
     categories: classifyProject(project),
   }));
 
   const countBadge = root.querySelector('#ps-total-count');
   const filterBar = root.querySelector('#ps-filters');
+  const stageGrid = root.querySelector('.ps-stage-grid');
   const listContainer = root.querySelector('#ps-list');
   const slidesContainer = root.querySelector('#ps-slides');
   const stageUrlLink = root.querySelector('#ps-browser-url');
@@ -442,7 +341,11 @@ function initProjectShowcase() {
   if (!filterBar || !listContainer || !slidesContainer) return;
 
   let activeCategory = 'all';
-  let visibleProjects = allProjects;
+  let isExpanded = false;
+  let filteredProjects = filterProjects(allProjects, activeCategory);
+  let visibleProjects = filteredProjects.slice(0, INITIAL_VISIBLE_COUNT);
+  let scrollIndex = 0;
+  let hoverIndex = null;
   let activeIndex = 0;
 
   if (countBadge) {
@@ -451,19 +354,28 @@ function initProjectShowcase() {
 
   const counts = computeCategoryCounts(allProjects);
 
+  function recomputeVisibleProjects() {
+    filteredProjects = filterProjects(allProjects, activeCategory);
+    visibleProjects =
+      isExpanded || filteredProjects.length <= INITIAL_VISIBLE_COUNT
+        ? filteredProjects
+        : filteredProjects.slice(0, INITIAL_VISIBLE_COUNT);
+  }
+
   function renderFilters() {
     filterBar.innerHTML = CATEGORY_ORDER.filter((cat) => cat.id === 'all' || counts[cat.id] > 0)
       .map((cat) => {
         const isActive = cat.id === activeCategory;
+        const isHidden = HIDDEN_FILTER_CATEGORIES.has(cat.id);
         return `
           <button
             type="button"
-            class="ps-filter-btn${isActive ? ' is-active' : ''}"
+            class="ps-filter-btn${isActive ? ' is-active' : ''}${isHidden ? ' is-hidden-filter' : ''}"
             data-category="${escapeHtml(cat.id)}"
-            aria-pressed="${isActive}"
+            aria-pressed="${isActive}"${isHidden ? ' hidden' : ''}
           >
             <span>${escapeHtml(cat.label)}</span>
-            <span class="ps-filter-count">${counts[cat.id]}</span>
+            <span class="ps-filter-count${SHOW_FILTER_COUNTS ? '' : ' is-hidden-count'}"${SHOW_FILTER_COUNTS ? '' : ' hidden'}>${counts[cat.id]}</span>
           </button>
         `;
       })
@@ -617,18 +529,27 @@ function initProjectShowcase() {
       slide.setAttribute('aria-hidden', isCurrent ? 'false' : 'true');
     });
 
-    if (stageUrlLink && stageUrlText) {
+    const browserFrame = root.querySelector('#ps-browser-frame');
+    const hasWorkingUrl = Boolean(targetUrl && /^https?:\/\//i.test(targetUrl));
+    const hasLiveVisual = Boolean(project.liveUrl);
+
+    if (browserFrame) {
+      browserFrame.classList.toggle('is-no-url', !hasWorkingUrl);
+      browserFrame.classList.toggle('is-card-only', !hasLiveVisual);
+    }
+
+    if (stageUrlLink && stageUrlText && hasWorkingUrl) {
       stageUrlText.textContent = formatDisplayUrl(targetUrl, project.shortTitle);
       stageUrlLink.setAttribute('href', targetUrl);
     }
 
-    if (stageOpenLink) {
+    if (stageOpenLink && hasWorkingUrl) {
       stageOpenLink.setAttribute('href', targetUrl);
       stageOpenLink.setAttribute('aria-label', `Open ${project.title} in new tab`);
     }
 
     if (stageMeta) {
-      stageMeta.textContent = project.shortLabel;
+      stageMeta.textContent = project.liveUrl ? 'LIVE DEMO' : project.shortLabel;
     }
 
     if (stageCounter) {
@@ -687,26 +608,36 @@ function initProjectShowcase() {
   }
 
   function renderList() {
-    listContainer.innerHTML = visibleProjects
+    const itemsMarkup = visibleProjects
       .map((project, idx) => {
         const num = String(idx + 1).padStart(2, '0');
-        const techLine = (project.tech || []).join(' · ');
+        const techList = project.tech || [];
+        const techDisplay =
+          techList.length > 5
+            ? `${escapeHtml(techList.slice(0, 5).join(' · '))} <span class="ps-tech-more">+${techList.length - 5}</span>`
+            : escapeHtml(techList.join(' · '));
         const isCurrent = idx === activeIndex;
-        const primaryUrl = project.liveUrl || project.url;
-        const primaryLabel = project.liveUrl ? 'Live demo' : 'View on GitHub';
         const roleMarkup = project.role
           ? `<p class="ps-item-role"><span class="ps-role-tag">ROLE</span><span>${escapeHtml(project.role)}</span></p>`
           : '';
-        const repoQuickLink =
-          project.liveUrl && project.url && project.source === 'contributor'
-            ? `<a class="ps-btn-secondary" href="${escapeHtml(project.url)}" target="_blank" rel="noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>`
-            : '';
+        const liveChip = project.liveUrl
+          ? `<span class="ps-live-inline"><i class="ps-live-dot" aria-hidden="true"></i>LIVE DEMO</span>`
+          : '';
+        const liveLink = project.liveUrl
+          ? `<a class="ps-btn-primary" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noreferrer"><span class="ps-btn-dot is-live" aria-hidden="true"></span><span>Live demo</span><span aria-hidden="true">↗</span></a>`
+          : '';
+        const githubLink = project.url
+          ? `<a class="${project.liveUrl ? 'ps-btn-secondary ps-text-link' : 'ps-btn-primary'}" href="${escapeHtml(project.url)}" target="_blank" rel="noreferrer">${project.liveUrl ? '' : '<span class="ps-btn-dot" aria-hidden="true"></span>'}<span>${project.liveUrl ? 'GitHub' : 'View on GitHub'}</span><span aria-hidden="true">↗</span></a>`
+          : '';
         return `
           <article class="ps-item${isCurrent ? ' is-active' : ''}" data-index="${idx}" aria-current="${isCurrent ? 'true' : 'false'}">
             <div class="ps-num">${num}</div>
 
             <div class="ps-item-body">
-              <p class="ps-item-kicker">${escapeHtml(project.badge)}</p>
+              <p class="ps-item-kicker">
+                <span>${escapeHtml(project.badge)}</span>
+                ${liveChip}
+              </p>
               <h3 class="ps-item-title">
                 <button type="button" class="ps-title-trigger" data-select-index="${idx}">
                   ${escapeHtml(project.title)}
@@ -714,14 +645,10 @@ function initProjectShowcase() {
               </h3>
               ${roleMarkup}
               <p class="ps-item-desc">${escapeHtml(project.description)}</p>
-              <p class="ps-item-tech">${escapeHtml(techLine)}</p>
+              <p class="ps-item-tech">${techDisplay}</p>
               <div class="ps-item-actions">
-                <a class="ps-btn-primary" href="${escapeHtml(primaryUrl)}" target="_blank" rel="noreferrer">
-                  <span class="ps-btn-dot${project.liveUrl ? ' is-live' : ''}" aria-hidden="true"></span>
-                  <span>${primaryLabel}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                ${repoQuickLink}
+                ${liveLink}
+                ${githubLink}
                 <button type="button" class="ps-btn-secondary" data-detail-index="${idx}">
                   <span>Case study</span>
                   <span aria-hidden="true">→</span>
@@ -732,11 +659,32 @@ function initProjectShowcase() {
         `;
       })
       .join('');
+
+    const hasMore = filteredProjects.length > INITIAL_VISIBLE_COUNT;
+    const moreMarkup = hasMore
+      ? `
+        <div class="ps-more-wrap">
+          <button
+            type="button"
+            class="ps-more-btn${isExpanded ? ' is-expanded' : ''}"
+            data-toggle-expand
+            aria-expanded="${isExpanded}"
+          >
+            <span>${isExpanded ? 'Show less' : `Show all ${filteredProjects.length} projects`}</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      `
+      : '';
+
+    listContainer.innerHTML = `${itemsMarkup}${moreMarkup}`;
   }
 
-  // Scroll-driven synchronization: dynamically load & crossfade the active project in the sticky container
-  const previewCol = root.querySelector('.ps-preview-col');
+  // Full-page scroll-driven synchronization (Ritesh-style sticky stage + natural page scroll)
   let ticking = false;
+
   function syncActiveFromScroll() {
     ticking = false;
     const items = Array.from(listContainer.querySelectorAll('.ps-item'));
@@ -745,32 +693,60 @@ function initProjectShowcase() {
     const sectionRect = root.getBoundingClientRect();
     if (sectionRect.bottom < 0 || sectionRect.top > window.innerHeight) return;
 
-    let focalY = window.innerHeight * 0.42;
-    if (window.innerWidth <= 960 && previewCol) {
-      const previewBottom = previewCol.getBoundingClientRect().bottom;
-      focalY = Math.min(window.innerHeight * 0.72, Math.max(previewBottom + 84, window.innerHeight * 0.46));
-    }
+    const focalY = window.innerHeight * 0.5;
     const metrics = items.map((el) => {
       const r = el.getBoundingClientRect();
       return { top: r.top, height: r.height };
     });
 
-    const bestIdx = findActiveProjectIndex(metrics, focalY, activeIndex);
-    if (bestIdx !== activeIndex) {
-      updateStage(bestIdx);
+    const bestIdx = findActiveProjectIndex(metrics, focalY, scrollIndex);
+    scrollIndex = bestIdx;
+    const effectiveIdx = hoverIndex !== null ? Math.min(hoverIndex, items.length - 1) : scrollIndex;
+    if (effectiveIdx !== activeIndex) {
+      updateStage(effectiveIdx);
     }
   }
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(syncActiveFromScroll);
+  const scheduleScrollSync = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(syncActiveFromScroll);
+    }
+  };
+
+  window.addEventListener('scroll', scheduleScrollSync, { passive: true });
+  window.addEventListener('resize', scheduleScrollSync, { passive: true });
+
+  // Hover & keyboard focus preview on desktop (matches Ritesh's immediate hover preview + scroll settle on leave)
+  listContainer.addEventListener('mouseover', (event) => {
+    if (window.innerWidth <= 960) return;
+    const item = event.target.closest('.ps-item');
+    if (!item) return;
+    const idx = Number(item.dataset.index);
+    if (!Number.isNaN(idx) && idx !== hoverIndex) {
+      hoverIndex = idx;
+      updateStage(idx);
+    }
+  });
+
+  listContainer.addEventListener('focusin', (event) => {
+    const item = event.target.closest('.ps-item');
+    if (!item) return;
+    const idx = Number(item.dataset.index);
+    if (!Number.isNaN(idx) && idx !== activeIndex) {
+      hoverIndex = idx;
+      updateStage(idx);
+    }
+  });
+
+  if (stageGrid) {
+    stageGrid.addEventListener('mouseleave', () => {
+      if (hoverIndex !== null) {
+        hoverIndex = null;
+        updateStage(scrollIndex);
       }
-    },
-    { passive: true },
-  );
+    });
+  }
 
   filterBar.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-category]');
@@ -779,8 +755,11 @@ function initProjectShowcase() {
     if (!nextCat || nextCat === activeCategory) return;
 
     activeCategory = nextCat;
-    visibleProjects = filterProjects(allProjects, activeCategory);
+    isExpanded = false;
+    scrollIndex = 0;
+    hoverIndex = null;
     activeIndex = 0;
+    recomputeVisibleProjects();
     renderFilters();
     renderSlidesShell();
     renderList();
@@ -788,10 +767,30 @@ function initProjectShowcase() {
   });
 
   listContainer.addEventListener('click', (event) => {
+    const expandBtn = event.target.closest('[data-toggle-expand]');
+    if (expandBtn) {
+      isExpanded = !isExpanded;
+      hoverIndex = null;
+      recomputeVisibleProjects();
+      const clampedIdx = Math.min(activeIndex, Math.max(0, visibleProjects.length - 1));
+      scrollIndex = clampedIdx;
+      renderSlidesShell();
+      renderList();
+      updateStage(clampedIdx);
+      if (!isExpanded) {
+        const lastVisible = listContainer.querySelector(`.ps-item[data-index="${visibleProjects.length - 1}"]`);
+        if (lastVisible) {
+          lastVisible.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+      return;
+    }
+
     const detailBtn = event.target.closest('[data-detail-index]');
     if (detailBtn) {
       const idx = Number(detailBtn.dataset.detailIndex);
       if (!Number.isNaN(idx) && visibleProjects[idx]) {
+        scrollIndex = idx;
         updateStage(idx);
         openProjectDialog(visibleProjects[idx]);
       }
@@ -801,12 +800,10 @@ function initProjectShowcase() {
     const selectTrigger = event.target.closest('[data-select-index]');
     if (selectTrigger) {
       const nextIdx = Number(selectTrigger.dataset.selectIndex);
-      if (Number.isNaN(nextIdx)) return;
+      if (Number.isNaN(nextIdx) || !visibleProjects[nextIdx]) return;
+      scrollIndex = nextIdx;
       updateStage(nextIdx);
-      const targetItem = listContainer.querySelector(`.ps-item[data-index="${nextIdx}"]`);
-      if (targetItem) {
-        targetItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      openProjectDialog(visibleProjects[nextIdx]);
       return;
     }
 
@@ -815,7 +812,9 @@ function initProjectShowcase() {
     const item = event.target.closest('.ps-item');
     if (item) {
       const nextIdx = Number(item.dataset.index);
-      if (!Number.isNaN(nextIdx) && nextIdx !== activeIndex) {
+      if (!Number.isNaN(nextIdx)) {
+        scrollIndex = nextIdx;
+        hoverIndex = null;
         updateStage(nextIdx);
         item.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -832,6 +831,7 @@ function initProjectShowcase() {
   }
 
   // Initial render
+  recomputeVisibleProjects();
   renderFilters();
   renderSlidesShell();
   renderList();

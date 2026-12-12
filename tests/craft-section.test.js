@@ -8,7 +8,7 @@ import {
   renderCraftMarkup,
   renderTechMarquee,
   validateCraftConfig,
-} from './craft-section.js';
+} from '../src/client/craft-section.js';
 
 test('CRAFT_CONFIG passes schema validation with 4 distinct pillars', () => {
   const result = validateCraftConfig(CRAFT_CONFIG);
@@ -23,12 +23,12 @@ test('validateCraftConfig rejects malformed pillar counts', () => {
 
 test('renderCraftMarkup includes key headings, verified metrics, mentorship CTA, and no duplicate copyright bar', () => {
   const html = renderCraftMarkup(CRAFT_CONFIG);
-  assert.match(html, /THE CRAFT/);
-  assert.match(html, /HOW I BUILD FOR PRODUCTION/);
+  assert.match(html, /The craft/);
+  assert.match(html, /How I build for production/);
   assert.match(html, /PLAIN ENGLISH/);
   assert.match(html, /UNDER THE HOOD/);
   assert.match(html, /3 MIN/);
-  assert.match(html, /70%/);
+  assert.match(html, /Guardrails \+ RAGAS/);
   assert.match(html, /4h → 1h/);
   assert.match(html, /id="capabilities"/);
   assert.match(html, /href="#contact-mentorship"/);
@@ -62,7 +62,7 @@ test('renderTechMarquee renders all 63 requested technologies across 6 categorie
   for (const name of requiredNames) {
     assert.ok(marqueeHtml.includes(name), `Missing tech item in marquee: ${name}`);
   }
-  assert.equal((marqueeHtml.match(/class="marquee-group"/g) || []).length, 2);
+  assert.equal((marqueeHtml.match(/class="marquee-group/g) || []).length, 2);
 
   // Must not fabricate custom inline SVG logos for technical skills
   assert.equal(marqueeHtml.includes('<svg'), false, 'Marquee should use official brand logo assets, not custom inline SVGs');
