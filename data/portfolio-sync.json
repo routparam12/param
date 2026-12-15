@@ -29,19 +29,6 @@
         "highlights": []
       }
     },
-    "routparam12/Learning-with-Bittu": {
-      "readme_sha": "2e0d7644f15bfaa373427009bcf716ac7979f757",
-      "summary": {
-        "name": "Learning-with-Bittu",
-        "tagline": "Learning",
-        "description": "Learning",
-        "category": "Project",
-        "technologies": [
-          "JavaScript"
-        ],
-        "highlights": []
-      }
-    },
     "routparam12/FaceInsight": {
       "readme_sha": "4aa98a7df464efc9fbd4720698d5ac77953cca3d",
       "summary": {

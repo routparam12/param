@@ -292,10 +292,7 @@ const GITHUB_REPO_CURATION = {
   },
   'live-shadi': { hidden: true },
   plants: { hidden: true },
-  'learning-with-bittu': {
-    description:
-      'Interactive web-based learning sandbox exploring algorithms and ML fundamentals with step-by-step guided visuals.',
-  },
+  'learning-with-bittu': { hidden: true },
 };
 
 function sentenceCase(text) {
@@ -361,7 +358,7 @@ function loadSyncedGitHubProjects() {
 let cachedProjects = null;
 
 /**
- * Returns all 17 prioritized projects (SurveySenseAI #1, Live Demos #2-#9, Remaining #10-#17).
+ * Returns all 16 prioritized projects (SurveySenseAI #1, Live Demos #2-#8, Remaining #9-#16).
  */
 export function getAllProjects() {
   if (!cachedProjects) {
@@ -406,7 +403,7 @@ export function getCraftAndSkills() {
 export function renderLlmsTxt(origin = '') {
   const base = origin.replace(/\/$/, '');
   const projects = getAllProjects();
-  const topLines = projects.slice(0, 9).map((p) => {
+  const topLines = projects.slice(0, 8).map((p) => {
     const live = p.liveUrl ? ` | Live: ${p.liveUrl}` : '';
     const repo = p.url ? ` | GitHub: ${p.url}` : '';
     return `${p.rank}. **${p.title}** — ${p.description}${live}${repo}`;
@@ -438,14 +435,14 @@ export function renderLlmsTxt(origin = '') {
     '',
     '### Available Read-Only Actions',
     '- `get-profile` — Bio, headline, location, education, certifications, availability, and links.',
-    '- `list-projects` — All 17 prioritized projects (SurveySenseAI #1, then Live Demos, then others). Supports category, liveOnly, and query filters.',
+    '- `list-projects` — All 16 prioritized projects (SurveySenseAI #1, then Live Demos, then others). Supports category, liveOnly, and query filters.',
     '- `get-project` — Full details, highlights, role, tech stack, and live/GitHub links for a specific project.',
     '- `get-experience` — Full career history (Unimrkt Response LLP, Tech Mahindra, GSSoC & JWoC) with verified metrics.',
     '- `get-skills` — 4 engineering craft pillars and 63 technologies grouped into 6 domains.',
     '- `get-contact` — Direct email, resume download URL, social channels, and mentorship/hiring instructions.',
     '- `ask-portfolio` — Fact-grounded structured search across profile, projects, experience, skills, and FAQ.',
     '',
-    '## Priority Projects (1–9 of 17)',
+    '## Priority Projects (1–8 of 16)',
     ...topLines,
     '',
     `For all ${projects.length} projects, full career history, skills, and FAQ, fetch ${base}/llms-full.txt or invoke the actions above.`,

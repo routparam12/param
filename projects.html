@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles/style.css" />
   <script defer src="/src/client/theme.js"></script>
+  <script type="module" src="/src/client/claude-sprites.js"></script>
 </head>
 <body data-page="work">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -22,9 +23,20 @@
       <a class="back-link" href="index.html">← Back to home</a>
 
       <header class="article-header">
-        <span class="section-label">Selected work</span>
-        <h1>Case studies</h1>
-        <p>Four production and applied ML systems with architecture diagrams, constraints, and evaluation results.</p>
+        <div class="subpage-head-split">
+          <div class="subpage-head-copy">
+            <span class="section-label">Selected work</span>
+            <h1>Case studies</h1>
+            <p>Four production and applied ML systems with architecture diagrams, constraints, and evaluation results.</p>
+          </div>
+          <div class="subpage-head-art" aria-hidden="true">
+            <span class="claude-sprite claude-sprite-cyan" data-claude-sprite="sphere" data-claude-phase="45"></span>
+            <span class="claude-spot">
+              <img class="claude-spot-dark" src="/assets/claude/spot-code-dark.svg" alt="" width="76" height="76" loading="lazy">
+              <img class="claude-spot-light" src="/assets/claude/spot-code.svg" alt="" width="76" height="76" loading="lazy">
+            </span>
+          </div>
+        </div>
       </header>
 
       <div class="about-list">

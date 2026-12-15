@@ -11,6 +11,7 @@ import {
   prioritizeProjects,
   resolveLiveUrl,
 } from './projects-utils.js';
+import { pickSpriteForProject } from './claude-sprites.js';
 
 const HIDDEN_FILTER_CATEGORIES = new Set(['python', 'contributor']);
 const SHOW_FILTER_COUNTS = false;
@@ -283,11 +284,17 @@ function renderRichMockup(project) {
   const targetUrl = project.liveUrl || project.url;
   const displayUrl = targetUrl ? formatDisplayUrl(targetUrl, project.shortTitle) : '';
 
+  const spriteKey = pickSpriteForProject(project);
+  const spriteTone = spriteKey === 'nodes' ? 'warm' : spriteKey === 'sphere' ? 'cyan' : 'ink';
+
   return `
     <div class="ps-stage-canvas ps-clean-preview-card">
       <div class="ps-clean-card-head">
         <span class="ps-clean-kicker">${escapeHtml(project.shortLabel || 'Project')}</span>
-        ${project.metric ? `<span class="ps-canvas-pill">${escapeHtml(project.metric)}</span>` : ''}
+        <div class="ps-clean-card-head-right">
+          ${project.metric ? `<span class="ps-canvas-pill">${escapeHtml(project.metric)}</span>` : ''}
+          <span class="claude-sprite claude-sprite-${spriteTone} ps-preview-sprite" data-claude-sprite="${spriteKey}" aria-hidden="true"></span>
+        </div>
       </div>
       <div class="ps-clean-card-body">
         <h4 class="ps-clean-title">${escapeHtml(project.title)}</h4>

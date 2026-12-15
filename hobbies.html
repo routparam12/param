@@ -23,6 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/style.css" />
   <script defer src="/src/client/theme.js"></script>
+  <script type="module" src="/src/client/claude-sprites.js"></script>
 </head>
 
 <body data-page="hobbies">
@@ -30,7 +31,18 @@
 
   <main>
     <header class="page-header">
-      <h1>Hobbies</h1>
+      <div class="subpage-head-split">
+        <div class="subpage-head-copy">
+          <h1>Hobbies</h1>
+        </div>
+        <div class="subpage-head-art" aria-hidden="true">
+          <span class="claude-sprite claude-sprite-warm" data-claude-sprite="rosette" data-claude-phase="80"></span>
+          <span class="claude-spot">
+            <img class="claude-spot-dark" src="/assets/claude/spot-spark-dark.svg" alt="" width="76" height="76" loading="lazy">
+            <img class="claude-spot-light" src="/assets/claude/spot-spark.svg" alt="" width="76" height="76" loading="lazy">
+          </span>
+        </div>
+      </div>
     </header>
 
     <div class="card-grid">

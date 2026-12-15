@@ -223,7 +223,7 @@ export async function handleMcpJsonRpc(payload, context = {}) {
             uri: 'portfolio://llms-full.txt',
             name: 'Complete Portfolio Dossier (llms-full.txt)',
             mimeType: 'text/markdown',
-            description: 'Complete verified record of profile, experience, all 17 projects, 63 skills, and FAQ.',
+            description: 'Complete verified record of profile, experience, all 16 projects, 63 skills, and FAQ.',
           },
         ],
       },

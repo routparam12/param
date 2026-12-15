@@ -24,7 +24,6 @@ export const LIVE_PROJECT_URLS = {
   'nyay-flow': 'https://nyayflow.in/dashboard',
   'machinelearning-with-bittu': 'https://ml-with-bittu.routparamjeet.workers.dev/',
   'searching-sorting': 'https://searching-sorting.routparamjeet.workers.dev/hi/',
-  'learning-with-bittu': 'https://learning-with-bittu.vercel.app/',
 };
 
 /**

@@ -30,6 +30,7 @@ export const CRAFT_CONFIG = {
       accent: 'cyan',
       columnLabel: 'Data engineering',
       badge: 'Data engineering',
+      claudeAsset: { kind: 'sprite', sprite: 'rosette', tone: 'cyan', phase: 0 },
       title: 'From Raw Records to Reliable Pipelines',
       plainEnglish:
         'Move live operational records into fast analytics stores continuously, without slowing down the apps customers use.',
@@ -45,6 +46,7 @@ export const CRAFT_CONFIG = {
       accent: 'blue',
       columnLabel: 'Generative AI',
       badge: 'Generative AI',
+      claudeAsset: { kind: 'sprite', sprite: 'nodes', tone: 'warm', phase: 45 },
       title: 'Multi-Agent AI that Retrieves, Reasons & Responds',
       plainEnglish:
         'Ground LLM responses in live company data and run verification checks before an answer ever reaches the user.',
@@ -60,6 +62,7 @@ export const CRAFT_CONFIG = {
       accent: 'violet',
       columnLabel: 'Analytics & BI',
       badge: 'Analytics & BI',
+      claudeAsset: { kind: 'spot', name: 'spot-summit' },
       title: 'Self-serve dashboards for leadership',
       plainEnglish:
         'Replace brittle spreadsheets with self-serve executive views that refresh automatically and explain what changed.',
@@ -75,6 +78,7 @@ export const CRAFT_CONFIG = {
       accent: 'amber',
       columnLabel: 'Craft & ethos',
       badge: 'Craft & ethos',
+      claudeAsset: { kind: 'sprite', sprite: 'sphere', tone: 'ink', phase: 95 },
       title: 'How I work',
       quote:
         'I care about the invisible work: clean data, honest evaluation, and tools people can actually trust.',
@@ -295,7 +299,33 @@ function renderMiniDiagram(kind) {
   `;
 }
 
+function renderClaudeAssetBadge(asset) {
+  if (!asset) return '';
+  if (asset.kind === 'sprite') {
+    const toneClass = asset.tone ? ` claude-sprite-${escapeCraftHtml(asset.tone)}` : '';
+    const phase = Number.isFinite(asset.phase) ? asset.phase : 0;
+    return `
+      <div class="craft-card-claude" aria-hidden="true">
+        <span class="claude-sprite${toneClass}" data-claude-sprite="${escapeCraftHtml(asset.sprite)}" data-claude-phase="${phase}"></span>
+      </div>
+    `;
+  }
+  if (asset.kind === 'spot' && asset.name) {
+    const base = escapeCraftHtml(asset.name);
+    return `
+      <div class="craft-card-claude" aria-hidden="true">
+        <span class="claude-spot">
+          <img class="claude-spot-dark" src="/assets/claude/${base}-dark.svg" alt="" width="44" height="44" loading="lazy">
+          <img class="claude-spot-light" src="/assets/claude/${base}.svg" alt="" width="44" height="44" loading="lazy">
+        </span>
+      </div>
+    `;
+  }
+  return '';
+}
+
 function renderPillarCard(pillar) {
+  const claudeVisual = renderClaudeAssetBadge(pillar.claudeAsset);
   if (pillar.quote) {
     const bridgesMarkup = (pillar.bridges || [])
       .map(
@@ -312,9 +342,12 @@ function renderPillarCard(pillar) {
       <div class="craft-col">
         <p class="craft-col-label section-label">${escapeCraftHtml(pillar.columnLabel)}</p>
         <article class="craft-card craft-accent-${escapeCraftHtml(pillar.accent)}">
-          <div class="craft-card-top">
-            <span class="craft-tag">${escapeCraftHtml(pillar.badge)}</span>
-            <h3>${escapeCraftHtml(pillar.title)}</h3>
+          <div class="craft-card-top craft-card-top-row">
+            <div class="craft-card-top-copy">
+              <span class="craft-tag">${escapeCraftHtml(pillar.badge)}</span>
+              <h3>${escapeCraftHtml(pillar.title)}</h3>
+            </div>
+            ${claudeVisual}
           </div>
 
           <blockquote class="craft-quote-box">
@@ -346,9 +379,12 @@ function renderPillarCard(pillar) {
     <div class="craft-col">
       <p class="craft-col-label section-label">${escapeCraftHtml(pillar.columnLabel)}</p>
       <article class="craft-card craft-accent-${escapeCraftHtml(pillar.accent)}">
-        <div class="craft-card-top">
-          <span class="craft-tag">${escapeCraftHtml(pillar.badge)}</span>
-          <h3>${escapeCraftHtml(pillar.title)}</h3>
+        <div class="craft-card-top craft-card-top-row">
+          <div class="craft-card-top-copy">
+            <span class="craft-tag">${escapeCraftHtml(pillar.badge)}</span>
+            <h3>${escapeCraftHtml(pillar.title)}</h3>
+          </div>
+          ${claudeVisual}
         </div>
 
         <div class="craft-layer craft-layer-junior">
@@ -509,7 +545,10 @@ export function renderCraftMarkup(config = CRAFT_CONFIG) {
       <div class="craft-header">
         <div class="craft-header-left">
           <p class="craft-eyebrow section-label">${escapeCraftHtml(config.eyebrow)}</p>
-          <h2 class="craft-display-title" id="craft-section-title">${escapeCraftHtml(config.title)}</h2>
+          <div class="craft-title-row">
+            <h2 class="craft-display-title" id="craft-section-title">${escapeCraftHtml(config.title)}</h2>
+            <span class="claude-sprite claude-sprite-warm craft-title-sprite" data-claude-sprite="rosette" data-claude-phase="18" aria-hidden="true"></span>
+          </div>
           <p class="craft-subheadline">${escapeCraftHtml(config.subtitle)}</p>
           <p class="craft-lead">
             ${leadMarkup}

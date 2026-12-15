@@ -32,16 +32,18 @@ test('listActionDescriptors exposes all 7 read-only portfolio actions', () => {
   }
 });
 
-test('list-projects returns all 17 projects with SurveySenseAI #1 and live demos next', async () => {
+test('list-projects returns all 16 projects with SurveySenseAI #1, live demos next, and Learning-with-Bittu removed', async () => {
   const all = await executeAction('list-projects', {});
-  assert.equal(all.totalPortfolioProjects, 17);
-  assert.equal(all.returned, 17);
+  assert.equal(all.totalPortfolioProjects, 16);
+  assert.equal(all.returned, 16);
   assert.equal(all.projects[0].rank, 1);
   assert.match(all.projects[0].title, /SurveySenseAI/i);
   assert.equal(all.projects[1].hasLiveDemo, true);
+  assert.ok(!all.projects.some((p) => /^learning-with-bittu$/i.test(p.title)));
+  assert.ok(all.projects.some((p) => /^machinelearning-with-bittu$/i.test(p.title)));
 
   const liveOnly = await executeAction('list-projects', { liveOnly: true });
-  assert.equal(liveOnly.returned, 8);
+  assert.equal(liveOnly.returned, 7);
   assert.ok(liveOnly.projects.every((p) => Boolean(p.liveUrl)));
 });
 
@@ -123,7 +125,7 @@ test('A2A JSON-RPC handles message/send and explicit action calls', async () => 
     ctx,
   );
   assert.equal(qaRes.result.status.state, 'completed');
-  assert.match(qaRes.result.status.message.parts[0].text, /8 projects with live demos/i);
+  assert.match(qaRes.result.status.message.parts[0].text, /7 projects with live demos/i);
 
   const card = buildAgentCard('https://paramjeet.example');
   assert.equal(card.skills.length, 7);
@@ -142,7 +144,7 @@ test('llms.txt and llms-full.txt include exact portfolio facts and Agent-Native 
   assert.match(brief, /\/\.well-known\/agent-card\.json/);
 
   const full = renderLlmsFullTxt('https://paramjeet.example');
-  assert.match(full, /All 17 Projects/);
+  assert.match(full, /All 16 Projects/);
   assert.match(full, /Full Tech Stack \(63 Technologies\)/);
   assert.match(full, /Unimrkt Response LLP/);
   assert.match(full, /Tech Mahindra/);

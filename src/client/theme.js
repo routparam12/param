@@ -6,7 +6,7 @@ const syncThemeControls = () => {
   const isLight = body.classList.contains("light-mode");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.setAttribute("content", isLight ? "#FAFAFA" : "#0B0C0E");
+    themeMeta.setAttribute("content", isLight ? "#F9F8F6" : "#0B0C0E");
   }
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(isLight));

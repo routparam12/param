@@ -7,7 +7,7 @@ export default {
   name: 'list-projects',
   title: 'List Portfolio Projects',
   description:
-    'List Paramjeet Rout’s 17 portfolio projects in prioritized order (Project 01 = SurveySenseAI, followed by all 8 live-demo projects, then remaining projects). Supports filtering by category, liveOnly, or search query.',
+    'List Paramjeet Rout’s 16 portfolio projects in prioritized order (Project 01 = SurveySenseAI, followed by all 7 live-demo projects, then remaining projects). Supports filtering by category, liveOnly, or search query.',
   readOnly: true,
   http: { method: 'GET' },
   tags: ['projects', 'portfolio', 'live-demos', 'github'],

@@ -4,7 +4,7 @@ export default {
   name: 'ask-portfolio',
   title: 'Ask About Paramjeet Rout',
   description:
-    'Answer any question about Paramjeet Rout using only verified portfolio facts (profile, 17 prioritized projects, live demos, work experience, 63 skills, education, certifications, FAQ, and contact links).',
+    'Answer any question about Paramjeet Rout using only verified portfolio facts (profile, 16 prioritized projects, live demos, work experience, 63 skills, education, certifications, FAQ, and contact links).',
   readOnly: true,
   http: { method: 'POST' },
   tags: ['qa', 'search', 'portfolio', 'assistant'],

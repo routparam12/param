@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles/style.css" />
   <script defer src="/src/client/theme.js"></script>
+  <script type="module" src="/src/client/claude-sprites.js"></script>
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -22,10 +23,21 @@
       <a class="back-link" href="index.html">← Back to home</a>
 
       <header class="article-header">
-        <span class="section-label">About</span>
-        <h1>Paramjeet Rout</h1>
-        <p class="about-row-sub">Data Scientist — GenAI &amp; ML Systems · Gurugram, India</p>
-        <p>I build production GenAI, applied ML, and data systems end to end. My day-to-day work covers modular RAG assistants with LangGraph and PgVector, PyTorch fraud-detection models tracked in MLflow, and incremental PostgreSQL to Elasticsearch data pipelines.</p>
+        <div class="subpage-head-split">
+          <div class="subpage-head-copy">
+            <span class="section-label">About</span>
+            <h1>Paramjeet Rout</h1>
+            <p class="about-row-sub">Data Scientist — GenAI &amp; ML Systems · Gurugram, India</p>
+            <p>I build production GenAI, applied ML, and data systems end to end. My day-to-day work covers modular RAG assistants with LangGraph and PgVector, PyTorch fraud-detection models tracked in MLflow, and incremental PostgreSQL to Elasticsearch data pipelines.</p>
+          </div>
+          <div class="subpage-head-art" aria-hidden="true">
+            <span class="claude-sprite claude-sprite-warm" data-claude-sprite="nodes"></span>
+            <span class="claude-spot">
+              <img class="claude-spot-dark" src="/assets/claude/spot-craft-dark.svg" alt="" width="76" height="76" loading="lazy">
+              <img class="claude-spot-light" src="/assets/claude/spot-craft.svg" alt="" width="76" height="76" loading="lazy">
+            </span>
+          </div>
+        </div>
       </header>
 
       <section class="case-section">
