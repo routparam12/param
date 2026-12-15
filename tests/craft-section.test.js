@@ -67,11 +67,12 @@ test('renderTechMarquee renders all 63 requested technologies across 6 categorie
   // Must not fabricate custom inline SVG logos for technical skills
   assert.equal(marqueeHtml.includes('<svg'), false, 'Marquee should use official brand logo assets, not custom inline SVGs');
 
-  // Every referenced logo asset must exist in public/assets/logos/
-  const logoSrcs = [...marqueeHtml.matchAll(/src="(\/assets\/logos\/[^"]+)"/g)].map((m) => m[1]);
+  // Every referenced logo asset must use a relative public/assets/logos/ path and exist on disk
+  const logoSrcs = [...marqueeHtml.matchAll(/src="(public\/assets\/logos\/[^"]+)"/g)].map((m) => m[1]);
   assert.ok(logoSrcs.length >= 40, `Expected at least 40 official logo <img> tags, got ${logoSrcs.length}`);
+  assert.equal(marqueeHtml.includes('src="/assets/'), false, 'Logo paths must not start with / (breaks GitHub Pages /param/ subpath)');
   for (const src of new Set(logoSrcs)) {
-    const diskPath = path.join(process.cwd(), 'public', src.replace(/^\//, ''));
+    const diskPath = path.join(process.cwd(), src);
     assert.ok(fs.existsSync(diskPath), `Logo asset missing on disk: ${diskPath}`);
   }
 });

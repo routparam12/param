@@ -9,7 +9,7 @@
 export const CLAUDE_SPRITE_REGISTRY = Object.freeze({
   nodes: {
     id: 'nodes',
-    src: '/assets/claude/sprite-nodes.png',
+    src: 'public/assets/claude/sprite-nodes.png',
     sourceUrl: 'https://assets.claude.com/aaea5abf73d358dcf70e5504a1eb5178128b502f.png',
     cols: 18,
     rows: 17,
@@ -20,7 +20,7 @@ export const CLAUDE_SPRITE_REGISTRY = Object.freeze({
   },
   rosette: {
     id: 'rosette',
-    src: '/assets/claude/sprite-rosette.png',
+    src: 'public/assets/claude/sprite-rosette.png',
     sourceUrl: 'https://assets.claude.com/663211028c156bfbdf1a963f81356ffdea0bae52.png',
     cols: 18,
     rows: 17,
@@ -31,7 +31,7 @@ export const CLAUDE_SPRITE_REGISTRY = Object.freeze({
   },
   sphere: {
     id: 'sphere',
-    src: '/assets/claude/sprite-sphere.png',
+    src: 'public/assets/claude/sprite-sphere.png',
     sourceUrl: 'https://assets.claude.com/44f89b7d9602fc7e20aa5ad68cce5b2113b9708e.png',
     cols: 18,
     rows: 17,
@@ -160,7 +160,8 @@ export function mountClaudeSprite(el) {
   const phaseAttr = Number(el.getAttribute('data-claude-phase'));
   const phaseOffset = Number.isFinite(phaseAttr) ? phaseAttr : 0;
 
-  const maskUrl = `url("${spec.src}")`;
+  const resolvedSrc = new URL(`../../${spec.src.replace(/^\//, '')}`, import.meta.url).href;
+  const maskUrl = `url("${resolvedSrc}")`;
   el.style.maskImage = maskUrl;
   el.style.webkitMaskImage = maskUrl;
   el.style.maskSize = `${spec.cols * 100}% ${spec.rows * 100}%`;

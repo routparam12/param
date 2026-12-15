@@ -40,6 +40,9 @@ export function createPortfolioApp() {
 
     const legacyTarget = resolveLegacyPageOrAsset(req.path);
     if (legacyTarget) {
+      if (legacyTarget.startsWith('pages/case-studies/')) {
+        return res.redirect(302, `/${legacyTarget}`);
+      }
       const safeLegacy = resolveSafeFilePath(__dirname, legacyTarget);
       if (safeLegacy) return res.sendFile(safeLegacy);
     }

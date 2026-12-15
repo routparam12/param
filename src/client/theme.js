@@ -98,13 +98,48 @@ const bindMobileNav = (root = document) => {
 
 bindMobileNav(document);
 
-// Load shared header partial on subpages (about, case studies, projects)
+// Compute site root URL from src/client/theme.js so root and subpath hosting (e.g. /param/) both resolve cleanly
+const getSiteBaseUrl = () => {
+  const scriptEl =
+    document.currentScript ||
+    document.querySelector('script[src*="src/client/theme.js"]');
+  if (scriptEl && scriptEl.src) {
+    try {
+      return new URL("../../", scriptEl.src);
+    } catch {
+      // Fall through to document URL
+    }
+  }
+  return new URL("./", window.location.href);
+};
+
+const siteBaseUrl = getSiteBaseUrl();
+
+// Load shared header partial on subpages (about, case studies, projects, hobbies)
 const navPlaceholder = document.querySelector("#nav-placeholder");
 if (navPlaceholder) {
-  fetch("/partials/nav.html")
-    .then((response) => response.text())
+  const rewriteNavLinks = (container) => {
+    container.querySelectorAll("a[href]").forEach((link) => {
+      const rawHref = link.getAttribute("href");
+      if (
+        !rawHref ||
+        rawHref.startsWith("#") ||
+        /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(rawHref)
+      ) {
+        return;
+      }
+      link.setAttribute("href", new URL(rawHref, siteBaseUrl).href);
+    });
+  };
+
+  fetch(new URL("partials/nav.html", siteBaseUrl))
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.text();
+    })
     .then((html) => {
       navPlaceholder.innerHTML = html;
+      rewriteNavLinks(navPlaceholder);
       const current = body.dataset.page;
       if (current) {
         navPlaceholder
@@ -116,7 +151,8 @@ if (navPlaceholder) {
     })
     .catch(() => {
       navPlaceholder.innerHTML =
-        '<header class="site-header"><div class="header-inner"><a class="brand-link" href="index.html">Paramjeet Rout</a><nav class="site-nav" aria-label="Primary navigation"><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#writing">Writing</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav><div class="header-actions"><a class="btn btn-secondary btn-sm" href="Paramjeet_rout(01).pdf" download>Resume</a></div></div></header>';
+        '<header class="site-header"><div class="header-inner"><a class="brand-link" href="index.html">Paramjeet Rout</a><nav class="site-nav" aria-label="Primary navigation"><a href="index.html#projects">Work</a><a href="index.html#experience">Experience</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav><div class="header-actions"><a class="btn btn-secondary btn-sm" href="public/Paramjeet(01).pdf" download="Paramjeet_Rout_Resume.pdf">Resume</a></div></div></header>';
+      rewriteNavLinks(navPlaceholder);
     });
 }
 

@@ -99,7 +99,7 @@ const CONTRIBUTOR_PROJECTS = [
     url: 'https://github.com/codervivek5/Nyay-Flow',
     liveUrl: 'https://nyayflow.in/dashboard',
     embeddable: false,
-    previewImage: '/assets/projects/nyayflow-live.png',
+    previewImage: 'public/assets/projects/nyayflow-live.png',
     visualKind: 'rag',
     metric: 'Backend · Agents · Relevancy',
     highlights: [
@@ -124,7 +124,7 @@ const CONTRIBUTOR_PROJECTS = [
     url: null,
     liveUrl: 'https://www.vasundharabiofibers.com/',
     embeddable: false,
-    previewImage: '/assets/projects/vasundhara-live.png',
+    previewImage: 'public/assets/projects/vasundhara-live.png',
     visualKind: 'api',
     metric: 'Contributor · Backend',
     highlights: [
@@ -148,7 +148,7 @@ const CONTRIBUTOR_PROJECTS = [
     url: null,
     liveUrl: 'https://vigybag.in/',
     embeddable: false,
-    previewImage: '/assets/projects/vigybag-live.png',
+    previewImage: 'public/assets/projects/vigybag-live.png',
     visualKind: 'api',
     metric: 'Contributor · Backend',
     highlights: [

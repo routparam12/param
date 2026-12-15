@@ -19,7 +19,8 @@ test('CLAUDE_SPRITE_REGISTRY includes all 3 user-requested Claude animated sprit
     assert.equal(spec.cols, 18);
     assert.equal(spec.rows, 17);
     assert.equal(spec.frames, 306);
-    const localFile = path.join(ROOT_DIR, 'public', spec.src.replace(/^\//, ''));
+    assert.ok(!spec.src.startsWith('/'), `Sprite path must be relative for subpath hosting: ${spec.src}`);
+    const localFile = path.join(ROOT_DIR, spec.src);
     assert.ok(fs.existsSync(localFile), `Expected vendored sprite file at ${localFile}`);
   }
 });

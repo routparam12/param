@@ -578,7 +578,7 @@ footer { min-height:72vh; padding-top:clamp(6rem,10vw,10rem); padding-bottom:2re
   background: var(--p1-bg);
   color: var(--p1-text);
   font-family: var(--p1-body);
-  min-height: clamp(540px, 76svh, 720px);
+  min-height: 0;
   border-bottom: 1px solid var(--p1-border);
   display: flex;
   flex-direction: column;
@@ -593,7 +593,7 @@ footer { min-height:72vh; padding-top:clamp(6rem,10vw,10rem); padding-bottom:2re
   right: -4rem;
   width: min(56vw, 760px);
   height: min(76vh, 680px);
-  background: url("/assets/claude-asset.png") no-repeat right top / cover;
+  background: url("../../public/assets/claude-asset.png") no-repeat right top / cover;
   filter: invert(1);
   opacity: 0.075;
   pointer-events: none;
@@ -630,8 +630,8 @@ body.serif-mode .page1-hero {
   width: 100%;
   max-width: 1380px;
   margin: 0 auto;
-  padding: 0 clamp(1.25rem, 3.6vw, 3.5rem) clamp(2rem, 4.5vh, 3.25rem);
-  min-height: clamp(540px, 76svh, 720px);
+  padding: 0 clamp(1.25rem, 3.6vw, 3.5rem) clamp(0.75rem, 1.5vh, 1.2rem);
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -778,8 +778,8 @@ body.serif-mode .page1-hero {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(1rem, 1.9vh, 1.55rem);
-  padding: clamp(0.85rem, 1.8vh, 1.35rem) 0;
+  gap: clamp(0.9rem, 1.7vh, 1.35rem);
+  padding: clamp(1rem, 2vh, 1.45rem) 0 clamp(0.85rem, 1.6vh, 1.25rem);
 }
 
 .page1-title-block {
@@ -1305,7 +1305,7 @@ body.light-mode .page1-portrait-shadow {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem 0 0.95rem;
+  padding: 0.7rem 0 0.25rem;
   border-top: 1px solid var(--p1-border);
   font-size: var(--text-mono-size);
 }
@@ -1570,8 +1570,8 @@ body.light-mode .nav-theme-btn .theme-icon-moon {
   background: var(--ps-bg);
   color: var(--ps-text);
   font-family: var(--ps-display);
-  padding-top: clamp(4.5rem, 8vw, 7.5rem);
-  padding-bottom: clamp(5rem, 9vw, 8.5rem);
+  padding-top: clamp(1.75rem, 2.8vw, 2.35rem);
+  padding-bottom: clamp(1.75rem, 2.8vw, 2.35rem);
   border-top: 1px solid var(--ps-border);
   border-bottom: 1px solid var(--ps-border);
   transition: background-color 220ms ease, color 220ms ease;
@@ -1607,7 +1607,7 @@ body.serif-mode .projects-showcase {
   align-items: flex-start;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.15rem;
 }
 
 .ps-header-left {
@@ -1697,7 +1697,7 @@ body.serif-mode .projects-showcase {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .ps-filter-btn {
@@ -3152,7 +3152,7 @@ body.light-mode .ps-role-tag {
   color: var(--craft-text);
   font-family: var(--craft-display);
   border-top: 1px solid var(--craft-border);
-  padding: clamp(2.15rem, 3.6vw, 3.1rem) clamp(1.25rem, 3vw, 2.75rem) clamp(1.5rem, 2.6vw, 2.2rem);
+  padding: clamp(1.65rem, 2.6vw, 2.2rem) clamp(1.25rem, 3vw, 2.75rem) clamp(1.65rem, 2.6vw, 2.2rem);
   transition: background 240ms ease, color 240ms ease;
 }
 
@@ -3163,7 +3163,7 @@ body.light-mode .ps-role-tag {
   right: 0;
   width: min(58vw, 780px);
   height: 300px;
-  background: url("/assets/claude-asset.png") no-repeat right top / cover;
+  background: url("../../public/assets/claude-asset.png") no-repeat right top / cover;
   filter: invert(1);
   opacity: 0.065;
   pointer-events: none;
@@ -3932,7 +3932,7 @@ body.light-mode .craft-marquee .marquee-logo.logo-brighten-dark {
   background: var(--st-bg);
   color: var(--st-text);
   font-family: var(--st-body);
-  padding: clamp(4.5rem, 8vw, 7.25rem) clamp(1.25rem, 3.6vw, 3.5rem);
+  padding: clamp(1.75rem, 2.8vw, 2.35rem) clamp(1.25rem, 3.6vw, 3.5rem);
   border-top: 1px solid var(--st-border);
   transition: background-color 220ms ease, color 220ms ease;
 }
@@ -4000,7 +4000,7 @@ body.serif-mode .projects-showcase {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem 2.5rem;
-  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  margin-bottom: clamp(1.25rem, 2vw, 1.65rem);
 }
 
 .studio-head-main {
@@ -4046,7 +4046,7 @@ body.serif-mode .projects-showcase {
 
 .exp-section-head {
   align-items: flex-end;
-  margin-bottom: clamp(2.4rem, 4.2vw, 3.5rem);
+  margin-bottom: clamp(1.25rem, 2vw, 1.65rem);
 }
 
 .exp-display-heading {
@@ -4083,7 +4083,7 @@ body.serif-mode .projects-showcase {
   grid-template-columns: 11.25rem 2.25rem minmax(0, 1fr);
   gap: 0 1.5rem;
   align-items: stretch;
-  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  padding-bottom: clamp(1.1rem, 1.8vw, 1.45rem);
 }
 
 .exp-entry-last {
@@ -4747,8 +4747,8 @@ body.light-mode .exp-tech-item {
   overflow: hidden;
   min-height: auto;
   display: block;
-  padding-top: clamp(2.25rem, 3.8vw, 3.25rem);
-  padding-bottom: clamp(1.5rem, 2.6vw, 2.25rem);
+  padding-top: clamp(1.75rem, 2.8vw, 2.35rem);
+  padding-bottom: clamp(1.25rem, 2vw, 1.65rem);
 }
 
 .studio-footer::before {
@@ -4758,7 +4758,7 @@ body.light-mode .exp-tech-item {
   right: 0;
   left: 0;
   height: 360px;
-  background: url("/assets/claude-asset.png") repeat-x center top / auto 360px;
+  background: url("../../public/assets/claude-asset.png") repeat-x center top / auto 360px;
   filter: invert(1);
   opacity: 0.06;
   pointer-events: none;
@@ -5352,8 +5352,8 @@ body.light-mode .studio-ctrl-swatch {
   overflow: visible;
   -webkit-mask-image: none;
   mask-image: none;
-  padding: 0.75rem 0 0;
-  margin-top: 1.25rem;
+  padding: 0.45rem 0 0;
+  margin-top: 0.85rem;
   border-top: 0;
   border-bottom: 0;
 }
@@ -5679,7 +5679,7 @@ body.light-mode .ps-live-inline {
 .ps-more-wrap {
   display: flex;
   justify-content: flex-start;
-  padding-top: 1.75rem;
+  padding-top: 1rem;
 }
 
 .ps-more-btn {
@@ -5716,12 +5716,12 @@ body.light-mode .ps-live-inline {
 
 @media (min-width: 961px) {
   .projects-showcase {
-    padding-top: clamp(4.25rem, 7vw, 6.25rem);
-    padding-bottom: clamp(4.75rem, 8vw, 7rem);
+    padding-top: clamp(1.75rem, 2.8vw, 2.35rem);
+    padding-bottom: clamp(1.75rem, 2.8vw, 2.35rem);
   }
 
   .ps-filters {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
   }
 
   .ps-stage-grid {

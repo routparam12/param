@@ -315,8 +315,8 @@ function renderClaudeAssetBadge(asset) {
     return `
       <div class="craft-card-claude" aria-hidden="true">
         <span class="claude-spot">
-          <img class="claude-spot-dark" src="/assets/claude/${base}-dark.svg" alt="" width="44" height="44" loading="lazy">
-          <img class="claude-spot-light" src="/assets/claude/${base}.svg" alt="" width="44" height="44" loading="lazy">
+          <img class="claude-spot-dark" src="public/assets/claude/${base}-dark.svg" alt="" width="44" height="44" loading="lazy">
+          <img class="claude-spot-light" src="public/assets/claude/${base}.svg" alt="" width="44" height="44" loading="lazy">
         </span>
       </div>
     `;
@@ -420,61 +420,61 @@ function renderPillarCard(pillar) {
  */
 export const TECH_LOGO_ASSETS = {
   // Languages & Libraries
-  python: { src: '/assets/logos/python.svg' },
-  rust: { src: '/assets/logos/rust.svg', themeAdapt: 'invert-light' },
-  pandas: { src: '/assets/logos/pandas.svg', themeAdapt: 'brighten-dark' },
-  numpy: { src: '/assets/logos/numpy.svg' },
-  polars: { src: '/assets/logos/polars.svg' },
-  scikit: { src: '/assets/logos/scikit.svg' },
-  matplotlib: { src: '/assets/logos/matplotlib.svg' },
-  pydantic: { src: '/assets/logos/pydantic.svg' },
+  python: { src: 'public/assets/logos/python.svg' },
+  rust: { src: 'public/assets/logos/rust.svg', themeAdapt: 'invert-light' },
+  pandas: { src: 'public/assets/logos/pandas.svg', themeAdapt: 'brighten-dark' },
+  numpy: { src: 'public/assets/logos/numpy.svg' },
+  polars: { src: 'public/assets/logos/polars.svg' },
+  scikit: { src: 'public/assets/logos/scikit.svg' },
+  matplotlib: { src: 'public/assets/logos/matplotlib.svg' },
+  pydantic: { src: 'public/assets/logos/pydantic.svg' },
 
   // Backend
-  fastapi: { src: '/assets/logos/fastapi.svg' },
-  redis: { src: '/assets/logos/redis.svg' },
-  docker: { src: '/assets/logos/docker.svg' },
-  github: { src: '/assets/logos/github.svg', themeAdapt: 'invert-light' },
-  streamlit: { src: '/assets/logos/streamlit.svg' },
+  fastapi: { src: 'public/assets/logos/fastapi.svg' },
+  redis: { src: 'public/assets/logos/redis.svg' },
+  docker: { src: 'public/assets/logos/docker.svg' },
+  github: { src: 'public/assets/logos/github.svg', themeAdapt: 'invert-light' },
+  streamlit: { src: 'public/assets/logos/streamlit.svg' },
 
   // Generative AI & LLM Observability
-  langchain: { src: '/assets/logos/langchain.svg' },
-  langgraph: { src: '/assets/logos/langgraph.svg', themeAdapt: 'invert-dark' },
-  llamaindex: { src: '/assets/logos/llamaindex.svg' },
-  huggingface: { src: '/assets/logos/huggingface.svg' },
-  'azure-openai': { src: '/assets/logos/azure-openai.svg' },
-  anthropic: { src: '/assets/logos/anthropic.svg' },
-  'google-ai': { src: '/assets/logos/google-ai.svg', themeAdapt: 'invert-dark' },
-  ragas: { src: '/assets/logos/ragas.png' },
-  langsmith: { src: '/assets/logos/langsmith.svg', themeAdapt: 'invert-dark' },
-  langfuse: { src: '/assets/logos/langfuse.svg' },
+  langchain: { src: 'public/assets/logos/langchain.svg' },
+  langgraph: { src: 'public/assets/logos/langgraph.svg', themeAdapt: 'invert-dark' },
+  llamaindex: { src: 'public/assets/logos/llamaindex.svg' },
+  huggingface: { src: 'public/assets/logos/huggingface.svg' },
+  'azure-openai': { src: 'public/assets/logos/azure-openai.svg' },
+  anthropic: { src: 'public/assets/logos/anthropic.svg' },
+  'google-ai': { src: 'public/assets/logos/google-ai.svg', themeAdapt: 'invert-dark' },
+  ragas: { src: 'public/assets/logos/ragas.png' },
+  langsmith: { src: 'public/assets/logos/langsmith.svg', themeAdapt: 'invert-dark' },
+  langfuse: { src: 'public/assets/logos/langfuse.svg' },
 
   // ML, Deep Learning & Speech Recognition
-  pytorch: { src: '/assets/logos/pytorch.svg' },
-  xgboost: { src: '/assets/logos/xgboost.png' },
-  mlflow: { src: '/assets/logos/mlflow.svg' },
-  yolo: { src: '/assets/logos/yolo.svg' },
-  whisper: { src: '/assets/logos/whisper.svg', themeAdapt: 'invert-dark' },
-  sarvam: { src: '/assets/logos/sarvam.ico' },
-  bhashini: { src: '/assets/logos/bhashini.ico' },
+  pytorch: { src: 'public/assets/logos/pytorch.svg' },
+  xgboost: { src: 'public/assets/logos/xgboost.png' },
+  mlflow: { src: 'public/assets/logos/mlflow.svg' },
+  yolo: { src: 'public/assets/logos/yolo.svg' },
+  whisper: { src: 'public/assets/logos/whisper.svg', themeAdapt: 'invert-dark' },
+  sarvam: { src: 'public/assets/logos/sarvam.ico' },
+  bhashini: { src: 'public/assets/logos/bhashini.ico' },
 
   // Data Processing & Vector DB
-  logstash: { src: '/assets/logos/logstash.svg' },
-  faiss: { src: '/assets/logos/faiss.svg' },
-  chromadb: { src: '/assets/logos/chromadb.svg' },
-  pgvector: { src: '/assets/logos/pgvector.svg' },
-  elasticsearch: { src: '/assets/logos/elasticsearch.svg' },
-  pinecone: { src: '/assets/logos/pinecone.svg', themeAdapt: 'invert-dark' },
-  postgresql: { src: '/assets/logos/postgresql.svg' },
-  sqlserver: { src: '/assets/logos/sqlserver.svg' },
-  clickhouse: { src: '/assets/logos/clickhouse.svg' },
+  logstash: { src: 'public/assets/logos/logstash.svg' },
+  faiss: { src: 'public/assets/logos/faiss.svg' },
+  chromadb: { src: 'public/assets/logos/chromadb.svg' },
+  pgvector: { src: 'public/assets/logos/pgvector.svg' },
+  elasticsearch: { src: 'public/assets/logos/elasticsearch.svg' },
+  pinecone: { src: 'public/assets/logos/pinecone.svg', themeAdapt: 'invert-dark' },
+  postgresql: { src: 'public/assets/logos/postgresql.svg' },
+  sqlserver: { src: 'public/assets/logos/sqlserver.svg' },
+  clickhouse: { src: 'public/assets/logos/clickhouse.svg' },
 
   // Cloud
-  'aws-ec2': { src: '/assets/logos/aws-ec2.svg' },
-  'aws-lambda': { src: '/assets/logos/aws-lambda.svg' },
-  vertex: { src: '/assets/logos/vertex.svg' },
-  'azure-pipelines': { src: '/assets/logos/azure-pipelines.svg' },
-  'azure-foundry': { src: '/assets/logos/azure-foundry.svg' },
-  'github-actions': { src: '/assets/logos/github-actions.svg' },
+  'aws-ec2': { src: 'public/assets/logos/aws-ec2.svg' },
+  'aws-lambda': { src: 'public/assets/logos/aws-lambda.svg' },
+  vertex: { src: 'public/assets/logos/vertex.svg' },
+  'azure-pipelines': { src: 'public/assets/logos/azure-pipelines.svg' },
+  'azure-foundry': { src: 'public/assets/logos/azure-foundry.svg' },
+  'github-actions': { src: 'public/assets/logos/github-actions.svg' },
 };
 
 export function renderTechIcon(iconKey) {

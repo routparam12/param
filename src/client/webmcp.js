@@ -56,9 +56,14 @@ function getOrCreateModelContextTargets() {
 async function initPortfolioWebMcp() {
   const targets = getOrCreateModelContextTargets();
   if (!targets.length) return;
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
+    return;
+  }
+
+  const siteBase = new URL('../../', import.meta.url);
 
   try {
-    const res = await fetch('/.well-known/mcp.json', {
+    const res = await fetch(new URL('.well-known/mcp.json', siteBase), {
       headers: { Accept: 'application/json' },
     });
     if (!res.ok) return;
@@ -75,11 +80,14 @@ async function initPortfolioWebMcp() {
           readOnlyHint: true,
         },
         async execute(args = {}) {
-          const response = await fetch(`/mcp/tool/${encodeURIComponent(tool.name)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(args && typeof args === 'object' ? args : {}),
-          });
+          const response = await fetch(
+            new URL(`mcp/tool/${encodeURIComponent(tool.name)}`, siteBase),
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(args && typeof args === 'object' ? args : {}),
+            },
+          );
           const payload = await response.json();
           if (!response.ok || payload?.ok === false) {
             throw new Error(payload?.error || `Action ${tool.name} failed.`);

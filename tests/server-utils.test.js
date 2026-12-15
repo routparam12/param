@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import {
   isPublicAssetPath,
@@ -7,6 +8,8 @@ import {
   resolveResumeAlias,
   resolveSafeFilePath,
 } from '../src/server/server-utils.js';
+
+const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 
 test('allows public portfolio pages and static assets', () => {
   assert.equal(isPublicAssetPath('/'), true);
@@ -20,6 +23,7 @@ test('allows public portfolio pages and static assets', () => {
   assert.equal(isPublicAssetPath('/src/client/webmcp.js'), true);
   assert.equal(isPublicAssetPath('/pages/case-studies/case-study-surveysense.html'), true);
   assert.equal(isPublicAssetPath('/love.png'), true);
+  assert.equal(isPublicAssetPath('/public/assets/aistudio/param_94c54465.jpg'), true);
 });
 
 test('blocks internal server, actions, tests, config, hidden, and traversal paths', () => {
@@ -62,4 +66,47 @@ test('resolveSafeFilePath enforces strict directory confinement', () => {
     path.resolve(base, 'public/Paramjeet(01).pdf'),
   );
   assert.equal(resolveSafeFilePath(base, '../etc/passwd'), null);
+});
+
+test('HTML pages use subpath-safe relative asset paths for GitHub Pages (/param/) compatibility', () => {
+  const htmlFiles = [
+    'index.html',
+    'about.html',
+    'projects.html',
+    'hobbies.html',
+    'pages/case-studies/case-study-surveysense.html',
+    'pages/case-studies/case-study-fraud-detection.html',
+    'pages/case-studies/case-study-plantscientist.html',
+    'pages/case-studies/case-study-oltp-olap.html',
+  ];
+
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, '.nojekyll')), 'Expected .nojekyll at repo root for GitHub Pages');
+
+  for (const relHtml of htmlFiles) {
+    const absHtml = path.join(ROOT_DIR, relHtml);
+    const html = fs.readFileSync(absHtml, 'utf8');
+    const dir = path.dirname(absHtml);
+
+    assert.equal(
+      /(?:src|href)="\/(?:src|assets|partials|love\.png)/.test(html),
+      false,
+      `${relHtml} must not contain root-absolute asset/script/style paths`,
+    );
+
+    for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const target = match[1];
+      if (
+        target.startsWith('#') ||
+        /^(?:https?:|mailto:|tel:|data:)/i.test(target) ||
+        target === 'llms.txt' ||
+        target.startsWith('.well-known/')
+      ) {
+        continue;
+      }
+      const cleanPath = target.split('#')[0].split('?')[0];
+      if (!cleanPath) continue;
+      const diskPath = path.resolve(dir, cleanPath);
+      assert.ok(fs.existsSync(diskPath), `Broken relative link "${target}" in ${relHtml} -> ${diskPath}`);
+    }
+  }
 });
