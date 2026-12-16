@@ -5,6 +5,7 @@ import {
   computeProgressRatio,
   dedupeDescription,
   filterProjects,
+  findActiveIndexInContainer,
   findActiveProjectIndex,
   formatDisplayUrl,
   parseTechList,
@@ -15,7 +16,6 @@ import { pickSpriteForProject } from './claude-sprites.js';
 
 const HIDDEN_FILTER_CATEGORIES = new Set(['python', 'contributor']);
 const SHOW_FILTER_COUNTS = false;
-const INITIAL_VISIBLE_COUNT = 9;
 
 const CURATED_SELECTED_PROJECTS = [
   {
@@ -348,25 +348,21 @@ function initProjectShowcase() {
   if (!filterBar || !listContainer || !slidesContainer) return;
 
   let activeCategory = 'all';
-  let isExpanded = false;
   let filteredProjects = filterProjects(allProjects, activeCategory);
-  let visibleProjects = filteredProjects.slice(0, INITIAL_VISIBLE_COUNT);
+  let visibleProjects = filteredProjects;
   let scrollIndex = 0;
   let hoverIndex = null;
   let activeIndex = 0;
-
-  if (countBadge) {
-    countBadge.textContent = `${allProjects.length} projects`;
-  }
 
   const counts = computeCategoryCounts(allProjects);
 
   function recomputeVisibleProjects() {
     filteredProjects = filterProjects(allProjects, activeCategory);
-    visibleProjects =
-      isExpanded || filteredProjects.length <= INITIAL_VISIBLE_COUNT
-        ? filteredProjects
-        : filteredProjects.slice(0, INITIAL_VISIBLE_COUNT);
+    visibleProjects = filteredProjects;
+    if (countBadge) {
+      const total = filteredProjects.length;
+      countBadge.textContent = `${total} ${total === 1 ? 'project' : 'projects'}`;
+    }
   }
 
   function renderFilters() {
@@ -561,12 +557,12 @@ function initProjectShowcase() {
 
     if (stageCounter) {
       const currentNum = String(clampedIndex + 1).padStart(2, '0');
-      const totalNum = String(visibleProjects.length).padStart(2, '0');
+      const totalNum = String(filteredProjects.length).padStart(2, '0');
       stageCounter.innerHTML = `<b>${currentNum}</b> / ${totalNum}`;
     }
 
     if (stageProgressFill) {
-      const ratio = computeProgressRatio(clampedIndex, visibleProjects.length);
+      const ratio = computeProgressRatio(clampedIndex, filteredProjects.length);
       stageProgressFill.style.transform = `scaleX(${ratio})`;
     }
 
@@ -667,35 +663,86 @@ function initProjectShowcase() {
       })
       .join('');
 
-    const hasMore = filteredProjects.length > INITIAL_VISIBLE_COUNT;
-    const moreMarkup = hasMore
-      ? `
-        <div class="ps-more-wrap">
-          <button
-            type="button"
-            class="ps-more-btn${isExpanded ? ' is-expanded' : ''}"
-            data-toggle-expand
-            aria-expanded="${isExpanded}"
-          >
-            <span>${isExpanded ? 'Show less' : `Show all ${filteredProjects.length} projects`}</span>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-        </div>
-      `
-      : '';
-
-    listContainer.innerHTML = `${itemsMarkup}${moreMarkup}`;
+    listContainer.innerHTML = itemsMarkup;
   }
 
-  // Full-page scroll-driven synchronization (Ritesh-style sticky stage + natural page scroll)
+  function isListScrollContainer() {
+    const overflowY = window.getComputedStyle(listContainer).overflowY;
+    return overflowY === 'auto' || overflowY === 'scroll';
+  }
+
+  function prefersReducedMotion() {
+    return (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function ensureItemVisibleInList(item) {
+    if (!item) return;
+    const scrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    if (isListScrollContainer()) {
+      const listRect = listContainer.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      const padding = 6;
+      if (itemRect.top < listRect.top + padding) {
+        const delta = itemRect.top - (listRect.top + padding);
+        listContainer.scrollTo({
+          top: Math.max(0, listContainer.scrollTop + delta),
+          behavior: scrollBehavior,
+        });
+      } else if (itemRect.bottom > listRect.bottom - padding) {
+        const delta = itemRect.bottom - (listRect.bottom - padding);
+        listContainer.scrollTo({
+          top: listContainer.scrollTop + delta,
+          behavior: scrollBehavior,
+        });
+      }
+      return;
+    }
+
+    item.scrollIntoView({ behavior: scrollBehavior, block: 'nearest' });
+  }
+
+  // Synchronize active card & preview with internal list scroll on desktop (and natural page scroll below 900px/600px)
   let ticking = false;
 
   function syncActiveFromScroll() {
     ticking = false;
     const items = Array.from(listContainer.querySelectorAll('.ps-item'));
     if (!items.length) return;
+
+    const internalScrollMode = isListScrollContainer();
+
+    if (internalScrollMode) {
+      if (listContainer.scrollHeight <= listContainer.clientHeight + 2) {
+        return;
+      }
+      const listRect = listContainer.getBoundingClientRect();
+      const metrics = items.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { top: r.top, height: r.height };
+      });
+
+      const bestIdx = findActiveIndexInContainer(
+        metrics,
+        {
+          top: listRect.top,
+          height: listRect.height,
+          scrollTop: listContainer.scrollTop,
+          scrollHeight: listContainer.scrollHeight,
+          clientHeight: listContainer.clientHeight,
+        },
+        scrollIndex,
+      );
+      scrollIndex = bestIdx;
+      const effectiveIdx = hoverIndex !== null ? Math.min(hoverIndex, items.length - 1) : scrollIndex;
+      if (effectiveIdx !== activeIndex) {
+        updateStage(effectiveIdx);
+      }
+      return;
+    }
 
     const sectionRect = root.getBoundingClientRect();
     if (sectionRect.bottom < 0 || sectionRect.top > window.innerHeight) return;
@@ -721,14 +768,32 @@ function initProjectShowcase() {
     }
   };
 
+  listContainer.addEventListener(
+    'scroll',
+    () => {
+      hoverIndex = null;
+      scheduleScrollSync();
+    },
+    { passive: true },
+  );
   window.addEventListener('scroll', scheduleScrollSync, { passive: true });
   window.addEventListener('resize', scheduleScrollSync, { passive: true });
 
-  // Hover & keyboard focus preview on desktop (matches Ritesh's immediate hover preview + scroll settle on leave)
+  // Hover & keyboard focus preview on desktop (keeps active card fully visible in internal scroll mode)
   listContainer.addEventListener('mouseover', (event) => {
-    if (window.innerWidth <= 960) return;
+    if (window.innerWidth <= 900 || window.innerHeight <= 600) return;
     const item = event.target.closest('.ps-item');
     if (!item) return;
+
+    if (isListScrollContainer() && listContainer.scrollHeight > listContainer.clientHeight + 2) {
+      const listRect = listContainer.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      const visibleTop = Math.max(listRect.top, itemRect.top);
+      const visibleBottom = Math.min(listRect.bottom, itemRect.bottom);
+      const visibleRatio = itemRect.height > 0 ? Math.max(0, visibleBottom - visibleTop) / itemRect.height : 0;
+      if (visibleRatio < 0.85) return;
+    }
+
     const idx = Number(item.dataset.index);
     if (!Number.isNaN(idx) && idx !== hoverIndex) {
       hoverIndex = idx;
@@ -740,9 +805,13 @@ function initProjectShowcase() {
     const item = event.target.closest('.ps-item');
     if (!item) return;
     const idx = Number(item.dataset.index);
-    if (!Number.isNaN(idx) && idx !== activeIndex) {
-      hoverIndex = idx;
-      updateStage(idx);
+    if (!Number.isNaN(idx)) {
+      scrollIndex = idx;
+      hoverIndex = null;
+      if (idx !== activeIndex) {
+        updateStage(idx);
+      }
+      ensureItemVisibleInList(item);
     }
   });
 
@@ -762,7 +831,6 @@ function initProjectShowcase() {
     if (!nextCat || nextCat === activeCategory) return;
 
     activeCategory = nextCat;
-    isExpanded = false;
     scrollIndex = 0;
     hoverIndex = null;
     activeIndex = 0;
@@ -770,34 +838,17 @@ function initProjectShowcase() {
     renderFilters();
     renderSlidesShell();
     renderList();
+    listContainer.scrollTop = 0;
     updateStage(0);
   });
 
   listContainer.addEventListener('click', (event) => {
-    const expandBtn = event.target.closest('[data-toggle-expand]');
-    if (expandBtn) {
-      isExpanded = !isExpanded;
-      hoverIndex = null;
-      recomputeVisibleProjects();
-      const clampedIdx = Math.min(activeIndex, Math.max(0, visibleProjects.length - 1));
-      scrollIndex = clampedIdx;
-      renderSlidesShell();
-      renderList();
-      updateStage(clampedIdx);
-      if (!isExpanded) {
-        const lastVisible = listContainer.querySelector(`.ps-item[data-index="${visibleProjects.length - 1}"]`);
-        if (lastVisible) {
-          lastVisible.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }
-      return;
-    }
-
     const detailBtn = event.target.closest('[data-detail-index]');
     if (detailBtn) {
       const idx = Number(detailBtn.dataset.detailIndex);
       if (!Number.isNaN(idx) && visibleProjects[idx]) {
         scrollIndex = idx;
+        hoverIndex = null;
         updateStage(idx);
         openProjectDialog(visibleProjects[idx]);
       }
@@ -809,12 +860,13 @@ function initProjectShowcase() {
       const nextIdx = Number(selectTrigger.dataset.selectIndex);
       if (Number.isNaN(nextIdx) || !visibleProjects[nextIdx]) return;
       scrollIndex = nextIdx;
+      hoverIndex = null;
       updateStage(nextIdx);
       openProjectDialog(visibleProjects[nextIdx]);
       return;
     }
 
-    // Clicking anywhere on an inactive project item brings it into focus and loads its preview
+    // Clicking anywhere on an inactive project item brings it cleanly into view and loads its preview
     if (event.target.closest('a, button')) return;
     const item = event.target.closest('.ps-item');
     if (item) {
@@ -823,7 +875,7 @@ function initProjectShowcase() {
         scrollIndex = nextIdx;
         hoverIndex = null;
         updateStage(nextIdx);
-        item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ensureItemVisibleInList(item);
       }
     }
   });

@@ -230,6 +230,58 @@ export function findActiveProjectIndex(itemMetrics, focalY, fallbackIndex = 0) {
 }
 
 /**
+ * Picks the active project index inside a scrollable project list container.
+ * Guarantees top/bottom scroll edges map to the first/last cards and prefers
+ * cards that are completely visible inside the container viewport.
+ *
+ * @param {Array<{ top: number, height: number }>} itemMetrics
+ * @param {{ top: number, height: number, scrollTop: number, scrollHeight: number, clientHeight: number }} containerMetrics
+ * @param {number} [fallbackIndex=0]
+ */
+export function findActiveIndexInContainer(itemMetrics, containerMetrics, fallbackIndex = 0) {
+  if (!Array.isArray(itemMetrics) || itemMetrics.length === 0) {
+    return 0;
+  }
+
+  const { top: containerTop, height: containerHeight, scrollTop, scrollHeight, clientHeight } =
+    containerMetrics;
+
+  if (scrollTop <= 2) {
+    return 0;
+  }
+
+  if (scrollHeight > clientHeight + 2 && scrollTop + clientHeight >= scrollHeight - 2) {
+    return itemMetrics.length - 1;
+  }
+
+  const containerBottom = containerTop + containerHeight;
+  const focalY = containerTop + containerHeight * 0.36;
+
+  let bestVisibleIdx = -1;
+  let bestVisibleDistance = Number.POSITIVE_INFINITY;
+
+  for (let i = 0; i < itemMetrics.length; i += 1) {
+    const { top, height } = itemMetrics[i];
+    const bottom = top + height;
+    const isFullyVisible = top >= containerTop - 2 && bottom <= containerBottom + 2;
+    if (isFullyVisible) {
+      const anchorY = top + height * 0.42;
+      const distance = Math.abs(anchorY - focalY);
+      if (distance < bestVisibleDistance) {
+        bestVisibleDistance = distance;
+        bestVisibleIdx = i;
+      }
+    }
+  }
+
+  if (bestVisibleIdx !== -1) {
+    return bestVisibleIdx;
+  }
+
+  return findActiveProjectIndex(itemMetrics, focalY, fallbackIndex);
+}
+
+/**
  * Computes progress scale ratio (0..1) for the stage caption bar.
  */
 export function computeProgressRatio(activeIndex, totalCount) {

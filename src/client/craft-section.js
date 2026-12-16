@@ -14,11 +14,7 @@ export const CRAFT_CONFIG = {
     'How I approach data, GenAI and reporting work.',
     '',
   ],
-  headerMetrics: [
-    // TODO: verify exact total tenure if counting pre-graduation internships alongside Mar 2024–Present industry roles
-    { value: '2+ Yrs', label: 'Industry & Open-Source AI' },
-    { value: '17', label: 'Curated & Live Builds' },
-  ],
+  headerMetrics: [],
   headerActions: [
     { label: 'View work', arrow: '↓', href: '#projects', external: false, hidden: false },
     { label: '1:1 Mentorship', arrow: '↓', href: '#contact-mentorship', external: false, hidden: true },
@@ -392,9 +388,28 @@ function renderPillarCard(pillar) {
           <p>${escapeCraftHtml(pillar.plainEnglish)}</p>
         </div>
 
-        <div class="craft-layer craft-layer-senior">
-          <span class="craft-layer-label"><span aria-hidden="true">▸</span> UNDER THE HOOD</span>
-          <p>${escapeCraftHtml(pillar.underTheHood)}</p>
+        <div class="craft-hood-disclosure">
+          <button
+            type="button"
+            class="craft-hood-toggle"
+            data-craft-hood-toggle
+            aria-expanded="false"
+            aria-controls="craft-hood-${escapeCraftHtml(pillar.id)}"
+          >
+            <span class="craft-layer-label">
+              <span class="craft-hood-caret" aria-hidden="true">▸</span>
+              <span>UNDER THE HOOD</span>
+              <span class="sr-only"> for ${escapeCraftHtml(pillar.badge)}</span>
+            </span>
+            <span class="craft-hood-state" data-craft-hood-state>Details</span>
+          </button>
+          <div
+            class="craft-layer craft-layer-senior craft-hood-panel"
+            id="craft-hood-${escapeCraftHtml(pillar.id)}"
+            hidden
+          >
+            <p>${escapeCraftHtml(pillar.underTheHood)}</p>
+          </div>
         </div>
 
         <div class="craft-metric-box">
@@ -538,8 +553,6 @@ export function renderCraftMarkup(config = CRAFT_CONFIG) {
 
   const pillarsMarkup = config.pillars.map(renderPillarCard).join('');
 
-  const marqueeMarkup = renderTechMarquee(config.techStack);
-
   return `
     <div class="craft-shell">
       <div class="craft-header">
@@ -556,9 +569,7 @@ export function renderCraftMarkup(config = CRAFT_CONFIG) {
         </div>
 
         <div class="craft-header-right">
-          <div class="craft-header-metrics" aria-label="Experience and project highlights">
-            ${metricsMarkup}
-          </div>
+          ${metricsMarkup ? `<div class="craft-header-metrics" aria-label="Experience and project highlights">${metricsMarkup}</div>` : ''}
           <div class="craft-header-actions">
             ${actionsMarkup}
           </div>
@@ -568,26 +579,62 @@ export function renderCraftMarkup(config = CRAFT_CONFIG) {
       <div class="craft-grid" id="capabilities">
         ${pillarsMarkup}
       </div>
+    </div>
+  `;
+}
 
-      <div class="craft-bottombar">
-        <div class="craft-bottom-left">
-          <span class="craft-page-tag section-label">${escapeCraftHtml(config.footer.pageTag)}</span>
-          <span class="craft-bottom-meta-sep" aria-hidden="true">•</span>
-          <span class="craft-bottom-summary">${escapeCraftHtml(config.footer.summary)}</span>
+export function renderTechStackSectionMarkup(config = CRAFT_CONFIG) {
+  const marqueeMarkup = renderTechMarquee(config.techStack);
+  const titleText = config.footer?.pageTag || 'Tech stack';
+  const summaryText = config.footer?.summary || '';
+  const ctaLabel = config.footer?.ctaLabel || 'Jump to Projects & Live Demos ↓';
+  const ctaHref = config.footer?.ctaHref || '#projects';
+
+  return `
+    <div class="tech-stack-shell">
+      <div class="tech-stack-header">
+        <div class="tech-stack-header-left">
+          <p class="tech-stack-eyebrow section-label">${escapeCraftHtml(titleText)}</p>
+          <h2 class="tech-stack-heading" id="tech-stack-title">${escapeCraftHtml(titleText)}</h2>
+          ${summaryText ? `<p class="tech-stack-lead">${escapeCraftHtml(summaryText)}</p>` : ''}
         </div>
-        <div class="craft-bottom-links">
-          <a href="${escapeCraftHtml(config.footer.ctaHref)}">${escapeCraftHtml(config.footer.ctaLabel)}</a>
+        <div class="tech-stack-header-right">
+          <a class="craft-action-btn" href="${escapeCraftHtml(ctaHref)}">${escapeCraftHtml(ctaLabel)}</a>
         </div>
       </div>
+      ${marqueeMarkup}
     </div>
-    ${marqueeMarkup}
   `;
+}
+
+function bindCraftHoodToggles(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-craft-hood-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+      const nextExpanded = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(nextExpanded));
+      panel.hidden = !nextExpanded;
+      const stateEl = btn.querySelector('[data-craft-hood-state]');
+      if (stateEl) {
+        stateEl.textContent = nextExpanded ? 'Hide' : 'Details';
+      }
+    });
+  });
 }
 
 function initCraftSection() {
   const mount = document.querySelector('#craft-root');
-  if (!mount) return;
-  mount.innerHTML = renderCraftMarkup(CRAFT_CONFIG);
+  if (mount) {
+    mount.innerHTML = renderCraftMarkup(CRAFT_CONFIG);
+    bindCraftHoodToggles(mount);
+  }
+  const techMount = document.querySelector('#tech-stack-root');
+  if (techMount) {
+    techMount.innerHTML = renderTechStackSectionMarkup(CRAFT_CONFIG);
+  }
 }
 
 if (typeof document !== 'undefined') {

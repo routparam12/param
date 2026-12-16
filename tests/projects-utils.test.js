@@ -158,3 +158,56 @@ test('prioritizeProjects puts SurveySenseAI first, live demos next, and preserve
   assert.equal(input[0].id, 'fraud-detection');
 });
 
+test('findActiveIndexInContainer locks top/bottom scroll edges and prefers fully visible cards', async () => {
+  const { findActiveIndexInContainer } = await import('../src/client/projects-utils.js');
+
+  // Top edge -> first item
+  assert.equal(
+    findActiveIndexInContainer(
+      [
+        { top: 200, height: 180 },
+        { top: 392, height: 180 },
+        { top: 584, height: 180 },
+      ],
+      { top: 200, height: 420, scrollTop: 0, scrollHeight: 1600, clientHeight: 420 },
+      1,
+    ),
+    0,
+  );
+
+  // Bottom edge -> last item
+  assert.equal(
+    findActiveIndexInContainer(
+      [
+        { top: -300, height: 180 },
+        { top: 150, height: 180 },
+        { top: 430, height: 180 },
+      ],
+      { top: 200, height: 420, scrollTop: 1180, scrollHeight: 1600, clientHeight: 420 },
+      1,
+    ),
+    2,
+  );
+
+  // Mid-scroll: card 0 is clipped at top (top 110 < containerTop 200), card 1 is fully visible (290..470 inside 200..620),
+  // card 2 is clipped at bottom (482..662 > 620) -> must choose fully visible card 1
+  assert.equal(
+    findActiveIndexInContainer(
+      [
+        { top: 110, height: 170 },
+        { top: 290, height: 180 },
+        { top: 482, height: 180 },
+      ],
+      { top: 200, height: 420, scrollTop: 320, scrollHeight: 1600, clientHeight: 420 },
+      0,
+    ),
+    1,
+  );
+
+  // Empty metrics -> 0
+  assert.equal(
+    findActiveIndexInContainer([], { top: 200, height: 420, scrollTop: 100, scrollHeight: 800, clientHeight: 420 }, 0),
+    0,
+  );
+});
+

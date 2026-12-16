@@ -29,6 +29,7 @@
   <script type="module" src="src/client/claude-sprites.js"></script>
   <script type="module" src="src/client/craft-section.js"></script>
   <script type="module" src="src/client/projects-showcase.js"></script>
+  <script type="module" src="src/client/experience-section.js"></script>
   <script type="module" src="src/client/webmcp.js"></script>
 </head>
 <body>
@@ -81,16 +82,17 @@
       </div>
 
       <div class="page1-main">
-        <div class="page1-title-block">
-          <div class="page1-title-row">
-            <h1 class="page1-display-title">Paramjeet</h1>
-            <span class="claude-sprite claude-sprite-warm page1-hero-sprite" data-claude-sprite="nodes" aria-hidden="true"></span>
-          </div>
-          <p class="page1-subtitle">Around <span class="exp-years-count" data-exp-counter aria-label="3">3</span> years professional work experience with <span class="exp-typed-wrap"><span class="exp-typed-word" data-exp-words="Machine learning|Data science|GenAI|Agentic AI|Backend|Fraud detection">Machine learning</span><span class="exp-typed-caret" aria-hidden="true"></span></span></p>
-        </div>
-
         <div class="page1-split">
           <div class="page1-lead-col">
+            <div class="page1-title-block">
+              <div class="page1-title-row">
+                <h1 class="page1-display-title">Paramjeet</h1>
+                <span class="claude-sprite claude-sprite-warm page1-hero-sprite" data-claude-sprite="nodes" aria-hidden="true"></span>
+              </div>
+              <p class="page1-role-line">Generative AI Engineer · RAG, Agents &amp; Data Pipelines</p>
+              <p class="page1-subtitle">Around <span class="exp-years-count" data-exp-counter aria-label="3">3</span> years professional work experience with <span class="exp-typed-wrap"><span class="exp-typed-word" data-exp-words="Machine learning|Data science|GenAI|Agentic AI|Backend|Fraud detection">Machine learning</span><span class="exp-typed-caret" aria-hidden="true"></span></span></p>
+            </div>
+
             <div class="page1-cta-row">
               <a class="page1-pill page1-pill-primary" href="#projects">View work <span aria-hidden="true">↓</span></a>
               <a class="page1-pill is-hidden-cta" href="mailto:routparamjeet@gmail.com" hidden>Get in Touch <span aria-hidden="true">↗</span></a>
@@ -191,6 +193,12 @@
             </div>
           </div>
         </div>
+
+        <div class="page1-metrics" aria-label="Experience and project highlights">
+          <span class="page1-metric-item"><strong>2+ Yrs</strong> <span>Industry &amp; Open-Source AI</span></span>
+          <span class="page1-metric-sep" aria-hidden="true">•</span>
+          <span class="page1-metric-item"><strong>17</strong> <span>Curated &amp; Live Builds</span></span>
+        </div>
       </div>
     </div>
   </header>
@@ -198,6 +206,10 @@
   <main>
     <section class="craft-section" id="overview" aria-labelledby="craft-section-title">
       <div id="craft-root"></div>
+    </section>
+
+    <section class="tech-stack-section" id="tech-stack" aria-labelledby="tech-stack-title">
+      <div id="tech-stack-root"></div>
     </section>
 
     <section class="projects-showcase" id="projects" aria-labelledby="projects-showcase-title">
@@ -415,476 +427,582 @@
           </div>
         </div>
 
-        <div class="exp-timeline">
-          <!-- Role 01: Unimrkt Response LLP -->
-          <article class="exp-entry exp-entry-current" data-exp-card>
-            <div class="exp-rail-date">
-              <span class="exp-date exp-date-current">Oct 2025 – Present</span>
-              <span class="exp-duration">Current · Hybrid</span>
-              <span class="exp-cadence">Full-Time</span>
-            </div>
+        <div class="exp-workspace" data-exp-tabs>
+          <div class="exp-tablist" role="tablist" aria-label="Experience roles" aria-orientation="vertical">
+            <button
+              type="button"
+              role="tab"
+              class="exp-tab exp-tab-current is-active"
+              id="exp-tab-unimrkt"
+              aria-controls="exp-panel-unimrkt"
+              aria-selected="true"
+              tabindex="0"
+              data-exp-tab="0"
+            >
+              <span class="exp-tab-top">
+                <span class="exp-tab-date exp-date-current">Oct 2025 – Present</span>
+                <span class="exp-tab-badge">Current</span>
+              </span>
+              <span class="exp-tab-role">Generative AI Engineer / Data Analyst</span>
+              <span class="exp-tab-org">Unimrkt Response LLP · Gurugram</span>
+              <span class="exp-tab-meta">Current · Hybrid · Full-Time</span>
+            </button>
 
-            <div class="exp-rail-track" aria-hidden="true">
-              <span class="exp-rail-node exp-rail-node-current"></span>
-              <span class="exp-rail-line"></span>
-            </div>
+            <button
+              type="button"
+              role="tab"
+              class="exp-tab"
+              id="exp-tab-techm"
+              aria-controls="exp-panel-techm"
+              aria-selected="false"
+              tabindex="-1"
+              data-exp-tab="1"
+            >
+              <span class="exp-tab-top">
+                <span class="exp-tab-date">Mar 2024 – May 2025</span>
+                <span class="exp-tab-dur">1 yr 3 mos</span>
+              </span>
+              <span class="exp-tab-role">Data Scientist Associate</span>
+              <span class="exp-tab-org">Tech Mahindra · Ahmedabad</span>
+              <span class="exp-tab-meta">Full-Time · Enterprise Delivery</span>
+            </button>
 
-            <div class="exp-card">
-              <div class="exp-card-head">
-                <div class="exp-emblem exp-emblem-cyan" aria-hidden="true">UR</div>
-                <div class="exp-card-title-group">
-                  <p class="exp-status-line">
-                    <span class="exp-status-current">Current</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Full-time</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Hybrid</span>
-                  </p>
-                  <h3 class="exp-role">Generative AI Engineer / Data Analyst</h3>
-                  <p class="exp-org">
-                    <span>Unimrkt Response LLP · Gurugram</span>
-                  </p>
-                </div>
-                <span class="claude-spot exp-card-spot" aria-hidden="true">
-                  <img class="claude-spot-dark" src="public/assets/claude/spot-agents-dark.svg" alt="" width="54" height="54" loading="lazy">
-                  <img class="claude-spot-light" src="public/assets/claude/spot-agents.svg" alt="" width="54" height="54" loading="lazy">
-                </span>
-              </div>
-
-              <div class="exp-kpi-grid" aria-label="Key impact metrics for Unimrkt Response LLP">
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">70%</strong>
-                  <span class="exp-kpi-label">Fraud ML Precision</span>
-                </div>
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">3-Min</strong>
-                  <span class="exp-kpi-label">OLTP → OLAP Sync</span>
-                </div>
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">3–5 yrs of data</strong>
-                  <span class="exp-kpi-label">Queried without slowing production</span>
-                </div>
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">LangGraph</strong>
-                  <span class="exp-kpi-label">Multi-agent RAG in production</span>
-                </div>
-              </div>
-
-              <ul class="exp-bullets" id="exp-highlights-unimrkt">
-                <li class="exp-bullet-row">
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-genai">GENAI</span>
-                  <span class="exp-bullet-copy">Architecting a production <strong>RAG chatbot upgrade</strong>, replacing static replies with a multi-agent pipeline (<strong>LangChain + LangGraph</strong>) retrieving from live relational databases and JSON sources via <strong>FAISS</strong> before response generation.</span>
-                </li>
-                <li class="exp-bullet-row">
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-mlops">MLOPS</span>
-                  <span class="exp-bullet-copy">Delivered a <strong>fraud detection system</strong> (fuzzy matching + Decision Tree in scikit-learn) achieving <strong>70% precision</strong>, tracked via <strong>MLflow</strong> for experiment versioning and evaluation.</span>
-                </li>
-                <li class="exp-bullet-row">
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-data">DATA ENG</span>
-                  <span class="exp-bullet-copy">Designed an <strong>OLTP-to-OLAP architecture</strong>, ingesting PostgreSQL into Elasticsearch via Logstash with <strong>3-minute incremental refresh</strong>, enabling 3–5 years of warehouse-scale analysis without impacting production load.</span>
-                </li>
-                <li class="exp-bullet-row" data-exp-extra hidden>
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-genai">LLM OPS</span>
-                  <span class="exp-bullet-copy">Iterated on <strong>token optimization</strong>, chunk sizing, and retrieval thresholds to balance LLM answer grounding and API cost in production.</span>
-                </li>
-              </ul>
-
-              <div class="exp-card-actions">
-                <button
-                  type="button"
-                  class="exp-toggle-btn"
-                  data-exp-toggle
-                  data-total="4"
-                  aria-expanded="false"
-                  aria-controls="exp-highlights-unimrkt"
-                >
-                  <span data-exp-toggle-label>Show all 4 highlights</span>
-                  <span class="exp-toggle-chevron" aria-hidden="true">⌄</span>
-                </button>
-              </div>
-
-              <div class="exp-tech-strip" aria-label="Technologies used at Unimrkt Response LLP">
-                <span class="exp-tech-item"><img src="public/assets/logos/python.svg" alt="" width="15" height="15" loading="lazy"><span>Python</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/langchain.svg" alt="" width="15" height="15" loading="lazy"><span>LangChain</span></span>
-                <span class="exp-tech-item"><img class="logo-invert-dark" src="public/assets/logos/langgraph.svg" alt="" width="15" height="15" loading="lazy"><span>LangGraph</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/faiss.svg" alt="" width="15" height="15" loading="lazy"><span>FAISS</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/mlflow.svg" alt="" width="15" height="15" loading="lazy"><span>MLflow</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/postgresql.svg" alt="" width="15" height="15" loading="lazy"><span>PostgreSQL</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/elasticsearch.svg" alt="" width="15" height="15" loading="lazy"><span>Elasticsearch</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/logstash.svg" alt="" width="15" height="15" loading="lazy"><span>Logstash</span></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Role 02: Tech Mahindra -->
-          <article class="exp-entry" data-exp-card>
-            <div class="exp-rail-date">
-              <span class="exp-date">Mar 2024 – May 2025</span>
-              <span class="exp-duration">1 yr 3 mos</span>
-              <span class="exp-cadence">Full-Time</span>
-            </div>
-
-            <div class="exp-rail-track" aria-hidden="true">
-              <span class="exp-rail-node"></span>
-              <span class="exp-rail-line"></span>
-            </div>
-
-            <div class="exp-card">
-              <div class="exp-card-head">
-                <div class="exp-emblem exp-emblem-violet" aria-hidden="true">TM</div>
-                <div class="exp-card-title-group">
-                  <p class="exp-status-line">
-                    <span>Full-time</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Enterprise Delivery</span>
-                  </p>
-                  <h3 class="exp-role">Data Scientist Associate</h3>
-                  <p class="exp-org">
-                    <span>Tech Mahindra · Ahmedabad</span>
-                  </p>
-                </div>
-                <span class="claude-spot exp-card-spot" aria-hidden="true">
-                  <img class="claude-spot-dark" src="public/assets/claude/spot-lattice-dark.svg" alt="" width="54" height="54" loading="lazy">
-                  <img class="claude-spot-light" src="public/assets/claude/spot-lattice.svg" alt="" width="54" height="54" loading="lazy">
-                </span>
-              </div>
-
-              <div class="exp-kpi-grid" aria-label="Key impact metrics for Tech Mahindra">
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">4h → 1h</strong>
-                  <span class="exp-kpi-label">XML Compile Time</span>
-                </div>
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">30%</strong>
-                  <span class="exp-kpi-label">Less Manual BI</span>
-                </div>
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">15+ hrs/wk</strong>
-                  <span class="exp-kpi-label">Collective Time Saved</span>
-                </div>
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">3 LLMs</strong>
-                  <span class="exp-kpi-label">Unified Fallback Layer</span>
-                </div>
-              </div>
-
-              <ul class="exp-bullets" id="exp-highlights-techm">
-                <li class="exp-bullet-row">
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-genai">GENAI</span>
-                  <span class="exp-bullet-copy">Integrated <strong>OpenAI, Gemini, and Together AI</strong> into a unified abstraction layer enabling automatic <strong>model fallback</strong> and cost-optimized inference.</span>
-                </li>
-                <li class="exp-bullet-row">
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-auto">AUTOMATION</span>
-                  <span class="exp-bullet-copy">Automated XML test report processing with <strong>Python and PowerShell</strong>, cutting compilation time from <strong>4 hours to 1 hour</strong> (~15+ hours saved per week collectively).</span>
-                </li>
-                <li class="exp-bullet-row">
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-bi">BI / DAX</span>
-                  <span class="exp-bullet-copy">Reduced manual reporting effort by <strong>30%</strong> through optimized <strong>DAX measures</strong> and star-schema data models in Power BI.</span>
-                </li>
-                <li class="exp-bullet-row" data-exp-extra hidden>
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-data">DATA ENG</span>
-                  <span class="exp-bullet-copy">Developed automated workflows for <strong>PDF parsing</strong>, metadata extraction, and data cleaning pipelines using <strong>Python and Azure Functions</strong>.</span>
-                </li>
-                <li class="exp-bullet-row" data-exp-extra hidden>
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-auto">SECURITY</span>
-                  <span class="exp-bullet-copy">Implemented <strong>role-based access retrieval (RBAC)</strong> for sensitive documents using <strong>JWT authentication</strong> and FastAPI middleware.</span>
-                </li>
-                <li class="exp-bullet-row" data-exp-extra hidden>
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-mlops">OBSERVABILITY</span>
-                  <span class="exp-bullet-copy">Designed internal dashboards for usage analytics, retrieval accuracy, and latency monitoring using <strong>Streamlit and MLflow</strong>.</span>
-                </li>
-              </ul>
-
-              <div class="exp-card-actions">
-                <button
-                  type="button"
-                  class="exp-toggle-btn"
-                  data-exp-toggle
-                  data-total="6"
-                  aria-expanded="false"
-                  aria-controls="exp-highlights-techm"
-                >
-                  <span data-exp-toggle-label>Show all 6 highlights</span>
-                  <span class="exp-toggle-chevron" aria-hidden="true">⌄</span>
-                </button>
-              </div>
-
-              <div class="exp-tech-strip" aria-label="Technologies used at Tech Mahindra">
-                <span class="exp-tech-item"><img src="public/assets/logos/python.svg" alt="" width="15" height="15" loading="lazy"><span>Python</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/fastapi.svg" alt="" width="15" height="15" loading="lazy"><span>FastAPI</span></span>
-                <span class="exp-tech-item"><img class="logo-invert-dark" src="public/assets/logos/google-ai.svg" alt="" width="15" height="15" loading="lazy"><span>Gemini API</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/mlflow.svg" alt="" width="15" height="15" loading="lazy"><span>MLflow</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/streamlit.svg" alt="" width="15" height="15" loading="lazy"><span>Streamlit</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/azure-pipelines.svg" alt="" width="15" height="15" loading="lazy"><span>Azure</span></span>
-                <span class="exp-tech-item"><span>Power BI &amp; DAX</span></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Role 03: GSSoC & JWoC -->
-          <article class="exp-entry exp-entry-last" data-exp-card>
-            <div class="exp-rail-date">
-              <span class="exp-date">2023 – 2025</span>
-              <span class="exp-duration">2 yrs · Community</span>
-              <span class="exp-cadence">Open Source</span>
-            </div>
-
-            <div class="exp-rail-track" aria-hidden="true">
-              <span class="exp-rail-node"></span>
-            </div>
-
-            <div class="exp-card">
-              <div class="exp-card-head">
-                <div class="exp-emblem exp-emblem-amber" aria-hidden="true">OS</div>
-                <div class="exp-card-title-group">
-                  <p class="exp-status-line">
-                    <span>Open Source</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Mentorship</span>
-                  </p>
-                  <h3 class="exp-role">Open-Source Project Lead &amp; Student Mentor</h3>
-                  <p class="exp-org">
-                    <span>GSSoC &amp; JWoC · Community</span>
-                  </p>
-                </div>
-                <span class="claude-spot exp-card-spot" aria-hidden="true">
-                  <img class="claude-spot-dark" src="public/assets/claude/spot-mentor-dark.svg" alt="" width="54" height="54" loading="lazy">
-                  <img class="claude-spot-light" src="public/assets/claude/spot-mentor.svg" alt="" width="54" height="54" loading="lazy">
-                </span>
-              </div>
-
-              <div class="exp-kpi-grid exp-kpi-grid-3" aria-label="Key highlights for GSSoC and JWoC">
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">2 Programs</strong>
-                  <span class="exp-kpi-label">GSSoC &amp; JWoC Mentor</span>
-                </div>
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">Open-Source AI/ML</strong>
-                  <span class="exp-kpi-label">PR &amp; Architecture Reviews</span>
-                </div>
-                <div class="exp-kpi-tile">
-                  <strong class="exp-kpi-value">Notebooks → Prod</strong>
-                  <span class="exp-kpi-label">Deployable Student Builds</span>
-                </div>
-              </div>
-
-              <ul class="exp-bullets">
-                <li class="exp-bullet-row">
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-mentor">MENTORSHIP</span>
-                  <span class="exp-bullet-copy">Guided student contributors across <strong>open-source AI/ML repositories</strong> through architecture reviews, Git workflows, and production-ready project execution.</span>
-                </li>
-                <li class="exp-bullet-row">
-                  <span class="exp-check" aria-hidden="true">✓</span>
-                  <span class="exp-pillar exp-pillar-career">CAREER</span>
-                  <span class="exp-bullet-copy">Conducted practical roadmaps, resume reviews, and project feedback helping juniors transition from <strong>exploratory notebooks to deployable systems</strong>.</span>
-                </li>
-              </ul>
-
-              <div class="exp-tech-strip" aria-label="Technologies mentored in GSSoC and JWoC">
-                <span class="exp-tech-item"><img src="public/assets/logos/python.svg" alt="" width="15" height="15" loading="lazy"><span>Python</span></span>
-                <span class="exp-tech-item"><img class="logo-invert-light" src="public/assets/logos/github.svg" alt="" width="15" height="15" loading="lazy"><span>Git / GitHub</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/scikit.svg" alt="" width="15" height="15" loading="lazy"><span>scikit-learn</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/fastapi.svg" alt="" width="15" height="15" loading="lazy"><span>FastAPI</span></span>
-                <span class="exp-tech-item"><img src="public/assets/logos/docker.svg" alt="" width="15" height="15" loading="lazy"><span>Docker</span></span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="studio-faq reveal" id="about" aria-labelledby="faq-heading">
-      <div class="studio-shell">
-        <div class="studio-section-head">
-          <div class="studio-head-main">
-            <p class="studio-eyebrow section-label">FAQ</p>
-            <h2 class="studio-heading" id="faq-heading">A little more about how I work.</h2>
+            <button
+              type="button"
+              role="tab"
+              class="exp-tab"
+              id="exp-tab-oss"
+              aria-controls="exp-panel-oss"
+              aria-selected="false"
+              tabindex="-1"
+              data-exp-tab="2"
+            >
+              <span class="exp-tab-top">
+                <span class="exp-tab-date">2023 – 2025</span>
+                <span class="exp-tab-dur">2 yrs</span>
+              </span>
+              <span class="exp-tab-role">Open-Source Project Lead &amp; Student Mentor</span>
+              <span class="exp-tab-org">GSSoC &amp; JWoC · Community</span>
+              <span class="exp-tab-meta">Open Source · Mentorship</span>
+            </button>
           </div>
-          <div class="studio-head-aside">
-            <span class="claude-spot studio-head-spot" aria-hidden="true">
-              <img class="claude-spot-dark" src="public/assets/claude/spot-verified-dark.svg" alt="" width="56" height="56" loading="lazy">
-              <img class="claude-spot-light" src="public/assets/claude/spot-verified.svg" alt="" width="56" height="56" loading="lazy">
-            </span>
-            <p class="studio-head-meta">04 ANSWERS · TEAMS &amp; STUDENTS</p>
-          </div>
-        </div>
 
-        <div class="sfaq-list" data-faq-accordion>
-          <div class="sfaq-item" data-open="true">
-            <h3 class="sfaq-q-heading">
+          <div class="exp-panels">
+            <!-- Role 01: Unimrkt Response LLP -->
+            <div class="exp-panel-group exp-entry-current" data-exp-group="0" data-open="true">
               <button
                 type="button"
-                class="sfaq-trigger"
-                id="faq-btn-01"
+                class="exp-accordion-trigger"
+                id="exp-acc-unimrkt"
                 aria-expanded="true"
-                aria-controls="faq-panel-01"
+                aria-controls="exp-panel-unimrkt"
+                data-exp-accordion="0"
               >
-                <span class="sfaq-lead-meta">
-                  <span class="sfaq-num">01</span>
-                  <span class="sfaq-badge sfaq-badge-hiring">HIRING</span>
+                <span class="exp-acc-main">
+                  <span class="exp-acc-date exp-date-current">Oct 2025 – Present · Current · Hybrid</span>
+                  <span class="exp-acc-role">Generative AI Engineer / Data Analyst</span>
+                  <span class="exp-acc-org">Unimrkt Response LLP · Gurugram</span>
                 </span>
-                <span class="sfaq-question">What kind of production problems do you work on?</span>
-                <span class="sfaq-plus" aria-hidden="true">+</span>
+                <span class="exp-acc-chevron" aria-hidden="true">⌄</span>
               </button>
-            </h3>
-            <div class="sfaq-panel" id="faq-panel-01" role="region" aria-labelledby="faq-btn-01">
-              <div class="sfaq-panel-inner">
-                <p>Production RAG pipelines, multi-agent AI systems, LLM integrations, OLTP-to-OLAP data pipelines, and applied machine-learning systems, especially where the goal is to turn a slow, manual, or unclear workflow into something measurable and dependable.</p>
-              </div>
-            </div>
-          </div>
 
-          <div class="sfaq-item" data-open="false">
-            <h3 class="sfaq-q-heading">
+              <article
+                class="exp-card exp-panel"
+                id="exp-panel-unimrkt"
+                role="tabpanel"
+                aria-labelledby="exp-tab-unimrkt"
+                tabindex="0"
+                data-exp-card
+                data-exp-panel="0"
+              >
+                <div class="exp-card-head">
+                  <div class="exp-emblem exp-emblem-cyan" aria-hidden="true">UR</div>
+                  <div class="exp-card-title-group">
+                    <p class="exp-status-line">
+                      <span class="exp-status-current">Current</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Full-time</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Hybrid</span>
+                    </p>
+                    <h3 class="exp-role">Generative AI Engineer / Data Analyst</h3>
+                    <p class="exp-org">
+                      <span>Unimrkt Response LLP · Gurugram</span>
+                    </p>
+                  </div>
+                  <span class="claude-spot exp-card-spot" aria-hidden="true">
+                    <img class="claude-spot-dark" src="public/assets/claude/spot-agents-dark.svg" alt="" width="54" height="54" loading="lazy">
+                    <img class="claude-spot-light" src="public/assets/claude/spot-agents.svg" alt="" width="54" height="54" loading="lazy">
+                  </span>
+                </div>
+
+                <div class="exp-kpi-grid" aria-label="Key impact metrics for Unimrkt Response LLP">
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">70%</strong>
+                    <span class="exp-kpi-label">Fraud ML Precision</span>
+                  </div>
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">3-Min</strong>
+                    <span class="exp-kpi-label">OLTP → OLAP Sync</span>
+                  </div>
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">3–5 yrs of data</strong>
+                    <span class="exp-kpi-label">Queried without slowing production</span>
+                  </div>
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">LangGraph</strong>
+                    <span class="exp-kpi-label">Multi-agent RAG in production</span>
+                  </div>
+                </div>
+
+                <ul class="exp-bullets" id="exp-highlights-unimrkt">
+                  <li class="exp-bullet-row">
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-genai">GENAI</span>
+                    <span class="exp-bullet-copy">Architecting a production <strong>RAG chatbot upgrade</strong>, replacing static replies with a multi-agent pipeline (<strong>LangChain + LangGraph</strong>) retrieving from live relational databases and JSON sources via <strong>FAISS</strong> before response generation.</span>
+                  </li>
+                  <li class="exp-bullet-row">
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-mlops">MLOPS</span>
+                    <span class="exp-bullet-copy">Delivered a <strong>fraud detection system</strong> (fuzzy matching + Decision Tree in scikit-learn) achieving <strong>70% precision</strong>, tracked via <strong>MLflow</strong> for experiment versioning and evaluation.</span>
+                  </li>
+                  <li class="exp-bullet-row">
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-data">DATA ENG</span>
+                    <span class="exp-bullet-copy">Designed an <strong>OLTP-to-OLAP architecture</strong>, ingesting PostgreSQL into Elasticsearch via Logstash with <strong>3-minute incremental refresh</strong>, enabling 3–5 years of warehouse-scale analysis without impacting production load.</span>
+                  </li>
+                  <li class="exp-bullet-row" data-exp-extra hidden>
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-genai">LLM OPS</span>
+                    <span class="exp-bullet-copy">Iterated on <strong>token optimization</strong>, chunk sizing, and retrieval thresholds to balance LLM answer grounding and API cost in production.</span>
+                  </li>
+                </ul>
+
+                <div class="exp-card-actions">
+                  <button
+                    type="button"
+                    class="exp-toggle-btn"
+                    data-exp-toggle
+                    data-total="4"
+                    aria-expanded="false"
+                    aria-controls="exp-highlights-unimrkt"
+                  >
+                    <span data-exp-toggle-label>Show all 4 highlights</span>
+                    <span class="exp-toggle-chevron" aria-hidden="true">⌄</span>
+                  </button>
+                </div>
+
+                <div class="exp-tech-strip" aria-label="Technologies used at Unimrkt Response LLP">
+                  <span class="exp-tech-item"><img src="public/assets/logos/python.svg" alt="" width="15" height="15" loading="lazy"><span>Python</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/langchain.svg" alt="" width="15" height="15" loading="lazy"><span>LangChain</span></span>
+                  <span class="exp-tech-item"><img class="logo-invert-dark" src="public/assets/logos/langgraph.svg" alt="" width="15" height="15" loading="lazy"><span>LangGraph</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/faiss.svg" alt="" width="15" height="15" loading="lazy"><span>FAISS</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/mlflow.svg" alt="" width="15" height="15" loading="lazy"><span>MLflow</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/postgresql.svg" alt="" width="15" height="15" loading="lazy"><span>PostgreSQL</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/elasticsearch.svg" alt="" width="15" height="15" loading="lazy"><span>Elasticsearch</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/logstash.svg" alt="" width="15" height="15" loading="lazy"><span>Logstash</span></span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Role 02: Tech Mahindra -->
+            <div class="exp-panel-group" data-exp-group="1" data-open="false">
               <button
                 type="button"
-                class="sfaq-trigger"
-                id="faq-btn-02"
+                class="exp-accordion-trigger"
+                id="exp-acc-techm"
                 aria-expanded="false"
-                aria-controls="faq-panel-02"
+                aria-controls="exp-panel-techm"
+                data-exp-accordion="1"
               >
-                <span class="sfaq-lead-meta">
-                  <span class="sfaq-num">02</span>
-                  <span class="sfaq-badge sfaq-badge-technical">TECHNICAL</span>
+                <span class="exp-acc-main">
+                  <span class="exp-acc-date">Mar 2024 – May 2025 · 1 yr 3 mos</span>
+                  <span class="exp-acc-role">Data Scientist Associate</span>
+                  <span class="exp-acc-org">Tech Mahindra · Ahmedabad</span>
                 </span>
-                <span class="sfaq-question">How do you make AI/RAG systems reliable outside a notebook?</span>
-                <span class="sfaq-plus" aria-hidden="true">+</span>
+                <span class="exp-acc-chevron" aria-hidden="true">⌄</span>
               </button>
-            </h3>
-            <div class="sfaq-panel" id="faq-panel-02" role="region" aria-labelledby="faq-btn-02">
-              <div class="sfaq-panel-inner">
-                <p>Reliability starts before the prompt. I pair clean, incremental data pipelines and grounded retrieval (FAISS / hybrid search) with honest evaluation (precision, recall, RAGAS), multi-model fallback cascades for latency and cost control, and observability via MLflow, LangSmith, and Langfuse so silent regressions never reach users.</p>
-              </div>
-            </div>
-          </div>
 
-          <div class="sfaq-item" data-open="false">
-            <h3 class="sfaq-q-heading">
+              <article
+                class="exp-card exp-panel"
+                id="exp-panel-techm"
+                role="tabpanel"
+                aria-labelledby="exp-tab-techm"
+                tabindex="0"
+                data-exp-card
+                data-exp-panel="1"
+                hidden
+              >
+                <div class="exp-card-head">
+                  <div class="exp-emblem exp-emblem-violet" aria-hidden="true">TM</div>
+                  <div class="exp-card-title-group">
+                    <p class="exp-status-line">
+                      <span>Full-time</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Enterprise Delivery</span>
+                    </p>
+                    <h3 class="exp-role">Data Scientist Associate</h3>
+                    <p class="exp-org">
+                      <span>Tech Mahindra · Ahmedabad</span>
+                    </p>
+                  </div>
+                  <span class="claude-spot exp-card-spot" aria-hidden="true">
+                    <img class="claude-spot-dark" src="public/assets/claude/spot-lattice-dark.svg" alt="" width="54" height="54" loading="lazy">
+                    <img class="claude-spot-light" src="public/assets/claude/spot-lattice.svg" alt="" width="54" height="54" loading="lazy">
+                  </span>
+                </div>
+
+                <div class="exp-kpi-grid" aria-label="Key impact metrics for Tech Mahindra">
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">4h → 1h</strong>
+                    <span class="exp-kpi-label">XML Compile Time</span>
+                  </div>
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">30%</strong>
+                    <span class="exp-kpi-label">Less Manual BI</span>
+                  </div>
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">15+ hrs/wk</strong>
+                    <span class="exp-kpi-label">Collective Time Saved</span>
+                  </div>
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">3 LLMs</strong>
+                    <span class="exp-kpi-label">Unified Fallback Layer</span>
+                  </div>
+                </div>
+
+                <ul class="exp-bullets" id="exp-highlights-techm">
+                  <li class="exp-bullet-row">
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-genai">GENAI</span>
+                    <span class="exp-bullet-copy">Integrated <strong>OpenAI, Gemini, and Together AI</strong> into a unified abstraction layer enabling automatic <strong>model fallback</strong> and cost-optimized inference.</span>
+                  </li>
+                  <li class="exp-bullet-row">
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-auto">AUTOMATION</span>
+                    <span class="exp-bullet-copy">Automated XML test report processing with <strong>Python and PowerShell</strong>, cutting compilation time from <strong>4 hours to 1 hour</strong> (~15+ hours saved per week collectively).</span>
+                  </li>
+                  <li class="exp-bullet-row">
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-bi">BI / DAX</span>
+                    <span class="exp-bullet-copy">Reduced manual reporting effort by <strong>30%</strong> through optimized <strong>DAX measures</strong> and star-schema data models in Power BI.</span>
+                  </li>
+                  <li class="exp-bullet-row" data-exp-extra hidden>
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-data">DATA ENG</span>
+                    <span class="exp-bullet-copy">Developed automated workflows for <strong>PDF parsing</strong>, metadata extraction, and data cleaning pipelines using <strong>Python and Azure Functions</strong>.</span>
+                  </li>
+                  <li class="exp-bullet-row" data-exp-extra hidden>
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-auto">SECURITY</span>
+                    <span class="exp-bullet-copy">Implemented <strong>role-based access retrieval (RBAC)</strong> for sensitive documents using <strong>JWT authentication</strong> and FastAPI middleware.</span>
+                  </li>
+                  <li class="exp-bullet-row" data-exp-extra hidden>
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-mlops">OBSERVABILITY</span>
+                    <span class="exp-bullet-copy">Designed internal dashboards for usage analytics, retrieval accuracy, and latency monitoring using <strong>Streamlit and MLflow</strong>.</span>
+                  </li>
+                </ul>
+
+                <div class="exp-card-actions">
+                  <button
+                    type="button"
+                    class="exp-toggle-btn"
+                    data-exp-toggle
+                    data-total="6"
+                    aria-expanded="false"
+                    aria-controls="exp-highlights-techm"
+                  >
+                    <span data-exp-toggle-label>Show all 6 highlights</span>
+                    <span class="exp-toggle-chevron" aria-hidden="true">⌄</span>
+                  </button>
+                </div>
+
+                <div class="exp-tech-strip" aria-label="Technologies used at Tech Mahindra">
+                  <span class="exp-tech-item"><img src="public/assets/logos/python.svg" alt="" width="15" height="15" loading="lazy"><span>Python</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/fastapi.svg" alt="" width="15" height="15" loading="lazy"><span>FastAPI</span></span>
+                  <span class="exp-tech-item"><img class="logo-invert-dark" src="public/assets/logos/google-ai.svg" alt="" width="15" height="15" loading="lazy"><span>Gemini API</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/mlflow.svg" alt="" width="15" height="15" loading="lazy"><span>MLflow</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/streamlit.svg" alt="" width="15" height="15" loading="lazy"><span>Streamlit</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/azure-pipelines.svg" alt="" width="15" height="15" loading="lazy"><span>Azure</span></span>
+                  <span class="exp-tech-item"><span>Power BI &amp; DAX</span></span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Role 03: GSSoC & JWoC -->
+            <div class="exp-panel-group exp-entry-last" data-exp-group="2" data-open="false">
               <button
                 type="button"
-                class="sfaq-trigger"
-                id="faq-btn-03"
+                class="exp-accordion-trigger"
+                id="exp-acc-oss"
                 aria-expanded="false"
-                aria-controls="faq-panel-03"
+                aria-controls="exp-panel-oss"
+                data-exp-accordion="2"
               >
-                <span class="sfaq-lead-meta">
-                  <span class="sfaq-num">03</span>
-                  <span class="sfaq-badge sfaq-badge-mentorship">MENTORSHIP</span>
+                <span class="exp-acc-main">
+                  <span class="exp-acc-date">2023 – 2025 · 2 yrs · Community</span>
+                  <span class="exp-acc-role">Open-Source Project Lead &amp; Student Mentor</span>
+                  <span class="exp-acc-org">GSSoC &amp; JWoC · Community</span>
                 </span>
-                <span class="sfaq-question">How can students get 1:1 mentorship or portfolio feedback?</span>
-                <span class="sfaq-plus" aria-hidden="true">+</span>
+                <span class="exp-acc-chevron" aria-hidden="true">⌄</span>
               </button>
-            </h3>
-            <div class="sfaq-panel" id="faq-panel-03" role="region" aria-labelledby="faq-btn-03">
-              <div class="sfaq-panel-inner">
-                <p>I help students and early-career builders structure practical Data Science and GenAI roadmaps, turn notebook prototypes into deployable portfolio projects, and sharpen resumes and technical interviews. Start a thread directly through the <a href="#contact-mentorship">1:1 mentorship &amp; portfolio review section below</a> with your current background and goal.</p>
-              </div>
-            </div>
-          </div>
 
-          <div class="sfaq-item" data-open="false">
-            <h3 class="sfaq-q-heading">
-              <button
-                type="button"
-                class="sfaq-trigger"
-                id="faq-btn-04"
-                aria-expanded="false"
-                aria-controls="faq-panel-04"
+              <article
+                class="exp-card exp-panel"
+                id="exp-panel-oss"
+                role="tabpanel"
+                aria-labelledby="exp-tab-oss"
+                tabindex="0"
+                data-exp-card
+                data-exp-panel="2"
+                hidden
               >
-                <span class="sfaq-lead-meta">
-                  <span class="sfaq-num">04</span>
-                  <span class="sfaq-badge sfaq-badge-collab">COLLABORATION</span>
-                </span>
-                <span class="sfaq-question">How can we work together on roles, consulting, or BI builds?</span>
-                <span class="sfaq-plus" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <div class="sfaq-panel" id="faq-panel-04" role="region" aria-labelledby="faq-btn-04">
-              <div class="sfaq-panel-inner">
-                <p>I’m open to full-time Data Scientist and Generative AI Engineer roles, executive BI and DAX reporting builds, and focused technical collaborations. Send a note to <a href="mailto:routparamjeet@gmail.com">routparamjeet@gmail.com</a> with the problem, context, and outcome you have in mind.</p>
-              </div>
+                <div class="exp-card-head">
+                  <div class="exp-emblem exp-emblem-amber" aria-hidden="true">OS</div>
+                  <div class="exp-card-title-group">
+                    <p class="exp-status-line">
+                      <span>Open Source</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Mentorship</span>
+                    </p>
+                    <h3 class="exp-role">Open-Source Project Lead &amp; Student Mentor</h3>
+                    <p class="exp-org">
+                      <span>GSSoC &amp; JWoC · Community</span>
+                    </p>
+                  </div>
+                  <span class="claude-spot exp-card-spot" aria-hidden="true">
+                    <img class="claude-spot-dark" src="public/assets/claude/spot-mentor-dark.svg" alt="" width="54" height="54" loading="lazy">
+                    <img class="claude-spot-light" src="public/assets/claude/spot-mentor.svg" alt="" width="54" height="54" loading="lazy">
+                  </span>
+                </div>
+
+                <div class="exp-kpi-grid exp-kpi-grid-3" aria-label="Key highlights for GSSoC and JWoC">
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">2 Programs</strong>
+                    <span class="exp-kpi-label">GSSoC &amp; JWoC Mentor</span>
+                  </div>
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">Open-Source AI/ML</strong>
+                    <span class="exp-kpi-label">PR &amp; Architecture Reviews</span>
+                  </div>
+                  <div class="exp-kpi-tile">
+                    <strong class="exp-kpi-value">Notebooks → Prod</strong>
+                    <span class="exp-kpi-label">Deployable Student Builds</span>
+                  </div>
+                </div>
+
+                <ul class="exp-bullets">
+                  <li class="exp-bullet-row">
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-mentor">MENTORSHIP</span>
+                    <span class="exp-bullet-copy">Guided student contributors across <strong>open-source AI/ML repositories</strong> through architecture reviews, Git workflows, and production-ready project execution.</span>
+                  </li>
+                  <li class="exp-bullet-row">
+                    <span class="exp-check" aria-hidden="true">✓</span>
+                    <span class="exp-pillar exp-pillar-career">CAREER</span>
+                    <span class="exp-bullet-copy">Conducted practical roadmaps, resume reviews, and project feedback helping juniors transition from <strong>exploratory notebooks to deployable systems</strong>.</span>
+                  </li>
+                </ul>
+
+                <div class="exp-tech-strip" aria-label="Technologies mentored in GSSoC and JWoC">
+                  <span class="exp-tech-item"><img src="public/assets/logos/python.svg" alt="" width="15" height="15" loading="lazy"><span>Python</span></span>
+                  <span class="exp-tech-item"><img class="logo-invert-light" src="public/assets/logos/github.svg" alt="" width="15" height="15" loading="lazy"><span>Git / GitHub</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/scikit.svg" alt="" width="15" height="15" loading="lazy"><span>scikit-learn</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/fastapi.svg" alt="" width="15" height="15" loading="lazy"><span>FastAPI</span></span>
+                  <span class="exp-tech-item"><img src="public/assets/logos/docker.svg" alt="" width="15" height="15" loading="lazy"><span>Docker</span></span>
+                </div>
+              </article>
             </div>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="studio-footer" id="contact">
-    <div class="studio-shell studio-footer-shell">
-      <div class="sf-cta-block">
-        <div class="sf-cta-top">
-          <div class="sf-cta-copy">
-            <p class="studio-eyebrow section-label">Contact</p>
-            <p class="sf-lead">Building an AI system, scaling BI, or leveling up your data career?</p>
+  <footer class="studio-footer studio-closing" id="contact" aria-label="FAQ and contact">
+    <div class="studio-shell studio-footer-shell studio-closing-shell">
+      <div class="closing-columns">
+        <section class="closing-faq-col" id="about" aria-labelledby="faq-heading">
+          <div class="studio-section-head closing-faq-head">
+            <div class="studio-head-main">
+              <p class="studio-eyebrow section-label">FAQ</p>
+              <h2 class="studio-heading closing-faq-heading" id="faq-heading">A little more about how I work.</h2>
+            </div>
+            <div class="studio-head-aside closing-faq-aside">
+              <span class="claude-spot studio-head-spot" aria-hidden="true">
+                <img class="claude-spot-dark" src="public/assets/claude/spot-verified-dark.svg" alt="" width="56" height="56" loading="lazy">
+                <img class="claude-spot-light" src="public/assets/claude/spot-verified.svg" alt="" width="56" height="56" loading="lazy">
+              </span>
+              <p class="studio-head-meta">04 ANSWERS · TEAMS &amp; STUDENTS</p>
+            </div>
           </div>
-          <span class="claude-spot sf-cta-spot" aria-hidden="true">
-            <img class="claude-spot-dark" src="public/assets/claude/spot-dialogue-dark.svg" alt="" width="88" height="88" loading="lazy">
-            <img class="claude-spot-light" src="public/assets/claude/spot-dialogue.svg" alt="" width="88" height="88" loading="lazy">
-          </span>
-        </div>
-        <a class="sf-hero-link" href="mailto:routparamjeet@gmail.com" aria-label="Let’s talk — email Paramjeet at routparamjeet@gmail.com">
-          <span class="sf-hero-link-text">Let’s talk</span>
-          <span class="sf-hero-link-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
 
-      <div class="sf-dual-grid" aria-label="Direct contact paths">
-        <div class="sf-path-card">
-          <div class="sf-path-head-row">
-            <div class="sf-path-copy">
-              <span class="sf-path-kicker">FOR TEAMS &amp; RECRUITERS</span>
-              <p class="sf-path-desc">Full-time GenAI / Data Science roles, RAG architecture, and executive BI builds.</p>
+          <div class="sfaq-list closing-faq-list" data-faq-accordion>
+            <div class="sfaq-item" data-open="true">
+              <h3 class="sfaq-q-heading">
+                <button
+                  type="button"
+                  class="sfaq-trigger"
+                  id="faq-btn-01"
+                  aria-expanded="true"
+                  aria-controls="faq-panel-01"
+                >
+                  <span class="sfaq-lead-meta">
+                    <span class="sfaq-num">01</span>
+                    <span class="sfaq-badge sfaq-badge-hiring">HIRING</span>
+                  </span>
+                  <span class="sfaq-question">What kind of production problems do you work on?</span>
+                  <span class="sfaq-plus" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="sfaq-panel" id="faq-panel-01" role="region" aria-labelledby="faq-btn-01">
+                <div class="sfaq-panel-inner">
+                  <p>Production RAG pipelines, multi-agent AI systems, LLM integrations, OLTP-to-OLAP data pipelines, and applied machine-learning systems, especially where the goal is to turn a slow, manual, or unclear workflow into something measurable and dependable.</p>
+                </div>
+              </div>
             </div>
-            <div class="sf-path-art" aria-hidden="true">
-              <span class="claude-sprite claude-sprite-warm" data-claude-sprite="rosette" data-claude-phase="110"></span>
-            </div>
-          </div>
-          <div class="sf-path-actions">
-            <a class="sf-pill-btn sf-pill-primary" href="mailto:routparamjeet@gmail.com?subject=Role%20%2F%20Consulting%20Inquiry">
-              <span>Email me</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a class="sf-pill-btn sf-pill-secondary" href="public/Paramjeet(01).pdf" download="Paramjeet_Rout_Resume.pdf">
-              <span>Download resume</span>
-            </a>
-          </div>
-        </div>
 
-        <div class="sf-path-card" id="contact-mentorship">
-          <div class="sf-path-head-row">
-            <div class="sf-path-copy">
-              <span class="sf-path-kicker sf-path-kicker-amber">FOR STUDENTS &amp; JUNIORS</span>
-              <p class="sf-path-desc">DS/AI career roadmaps, production portfolio reviews, and interview preparation.</p>
+            <div class="sfaq-item" data-open="false">
+              <h3 class="sfaq-q-heading">
+                <button
+                  type="button"
+                  class="sfaq-trigger"
+                  id="faq-btn-02"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-02"
+                >
+                  <span class="sfaq-lead-meta">
+                    <span class="sfaq-num">02</span>
+                    <span class="sfaq-badge sfaq-badge-technical">TECHNICAL</span>
+                  </span>
+                  <span class="sfaq-question">How do you make AI/RAG systems reliable outside a notebook?</span>
+                  <span class="sfaq-plus" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="sfaq-panel" id="faq-panel-02" role="region" aria-labelledby="faq-btn-02">
+                <div class="sfaq-panel-inner">
+                  <p>Reliability starts before the prompt. I pair clean, incremental data pipelines and grounded retrieval (FAISS / hybrid search) with honest evaluation (precision, recall, RAGAS), multi-model fallback cascades for latency and cost control, and observability via MLflow, LangSmith, and Langfuse so silent regressions never reach users.</p>
+                </div>
+              </div>
             </div>
-            <div class="sf-path-art" aria-hidden="true">
-              <span class="claude-spot">
-                <img class="claude-spot-dark" src="public/assets/claude/spot-spark-dark.svg" alt="" width="48" height="48" loading="lazy">
-                <img class="claude-spot-light" src="public/assets/claude/spot-spark.svg" alt="" width="48" height="48" loading="lazy">
+
+            <div class="sfaq-item" data-open="false">
+              <h3 class="sfaq-q-heading">
+                <button
+                  type="button"
+                  class="sfaq-trigger"
+                  id="faq-btn-03"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-03"
+                >
+                  <span class="sfaq-lead-meta">
+                    <span class="sfaq-num">03</span>
+                    <span class="sfaq-badge sfaq-badge-mentorship">MENTORSHIP</span>
+                  </span>
+                  <span class="sfaq-question">How can students get 1:1 mentorship or portfolio feedback?</span>
+                  <span class="sfaq-plus" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="sfaq-panel" id="faq-panel-03" role="region" aria-labelledby="faq-btn-03">
+                <div class="sfaq-panel-inner">
+                  <p>I help students and early-career builders structure practical Data Science and GenAI roadmaps, turn notebook prototypes into deployable portfolio projects, and sharpen resumes and technical interviews. Start a thread directly through the <a href="#contact-mentorship">1:1 mentorship &amp; portfolio review section below</a> with your current background and goal.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sfaq-item" data-open="false">
+              <h3 class="sfaq-q-heading">
+                <button
+                  type="button"
+                  class="sfaq-trigger"
+                  id="faq-btn-04"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-04"
+                >
+                  <span class="sfaq-lead-meta">
+                    <span class="sfaq-num">04</span>
+                    <span class="sfaq-badge sfaq-badge-collab">COLLABORATION</span>
+                  </span>
+                  <span class="sfaq-question">How can we work together on roles, consulting, or BI builds?</span>
+                  <span class="sfaq-plus" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="sfaq-panel" id="faq-panel-04" role="region" aria-labelledby="faq-btn-04">
+                <div class="sfaq-panel-inner">
+                  <p>I’m open to full-time Data Scientist and Generative AI Engineer roles, executive BI and DAX reporting builds, and focused technical collaborations. Send a note to <a href="mailto:routparamjeet@gmail.com">routparamjeet@gmail.com</a> with the problem, context, and outcome you have in mind.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="closing-contact-col" aria-label="Direct contact">
+          <div class="sf-cta-block">
+            <div class="sf-cta-top">
+              <div class="sf-cta-copy">
+                <p class="studio-eyebrow section-label">Contact</p>
+                <p class="sf-lead">Building an AI system, scaling BI, or leveling up your data career?</p>
+              </div>
+              <span class="claude-spot sf-cta-spot" aria-hidden="true">
+                <img class="claude-spot-dark" src="public/assets/claude/spot-dialogue-dark.svg" alt="" width="88" height="88" loading="lazy">
+                <img class="claude-spot-light" src="public/assets/claude/spot-dialogue.svg" alt="" width="88" height="88" loading="lazy">
               </span>
             </div>
-          </div>
-          <div class="sf-path-actions">
-            <a class="sf-pill-btn sf-pill-secondary" href="mailto:routparamjeet@gmail.com?subject=1%3A1%20Mentorship%20%2F%20Portfolio%20Review">
-              <span>Book a mentorship session</span>
-              <span aria-hidden="true">↗</span>
+            <a class="sf-hero-link" href="mailto:routparamjeet@gmail.com" aria-label="Let’s talk — email Paramjeet at routparamjeet@gmail.com">
+              <span class="sf-hero-link-text">Let’s talk</span>
+              <span class="sf-hero-link-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
-        </div>
+
+          <div class="sf-dual-grid closing-contact-stack" aria-label="Direct contact paths">
+            <div class="sf-path-card">
+              <div class="sf-path-head-row">
+                <div class="sf-path-copy">
+                  <span class="sf-path-kicker">FOR TEAMS &amp; RECRUITERS</span>
+                  <p class="sf-path-desc">Full-time GenAI / Data Science roles, RAG architecture, and executive BI builds.</p>
+                </div>
+                <div class="sf-path-art" aria-hidden="true">
+                  <span class="claude-sprite claude-sprite-warm" data-claude-sprite="rosette" data-claude-phase="110"></span>
+                </div>
+              </div>
+              <div class="sf-path-actions">
+                <a class="sf-pill-btn sf-pill-primary" href="mailto:routparamjeet@gmail.com?subject=Role%20%2F%20Consulting%20Inquiry">
+                  <span>Email me</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="sf-pill-btn sf-pill-secondary" href="public/Paramjeet(01).pdf" download="Paramjeet_Rout_Resume.pdf">
+                  <span>Download resume</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="sf-path-card" id="contact-mentorship">
+              <div class="sf-path-head-row">
+                <div class="sf-path-copy">
+                  <span class="sf-path-kicker sf-path-kicker-amber">FOR STUDENTS &amp; JUNIORS</span>
+                  <p class="sf-path-desc">DS/AI career roadmaps, production portfolio reviews, and interview preparation.</p>
+                </div>
+                <div class="sf-path-art" aria-hidden="true">
+                  <span class="claude-spot">
+                    <img class="claude-spot-dark" src="public/assets/claude/spot-spark-dark.svg" alt="" width="48" height="48" loading="lazy">
+                    <img class="claude-spot-light" src="public/assets/claude/spot-spark.svg" alt="" width="48" height="48" loading="lazy">
+                  </span>
+                </div>
+              </div>
+              <div class="sf-path-actions">
+                <a class="sf-pill-btn sf-pill-secondary" href="mailto:routparamjeet@gmail.com?subject=1%3A1%20Mentorship%20%2F%20Portfolio%20Review">
+                  <span>Book a mentorship session</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <div class="sf-bottom-bar">
+      <div class="sf-bottom-bar closing-bottom-bar">
         <span class="sf-copyright">© <span id="year">2026</span> PARAMJEET ROUT</span>
 
         <div class="studio-controls" data-show-controls="false" role="group" aria-label="Studio appearance controls">

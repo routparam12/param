@@ -7,6 +7,7 @@ import {
   escapeCraftHtml,
   renderCraftMarkup,
   renderTechMarquee,
+  renderTechStackSectionMarkup,
   validateCraftConfig,
 } from '../src/client/craft-section.js';
 
@@ -21,12 +22,17 @@ test('validateCraftConfig rejects malformed pillar counts', () => {
   assert.equal(validateCraftConfig(null).valid, false);
 });
 
-test('renderCraftMarkup includes key headings, verified metrics, mentorship CTA, and no duplicate copyright bar', () => {
+test('renderCraftMarkup includes key headings, verified metrics, accessible Under the hood toggles, and full text', () => {
   const html = renderCraftMarkup(CRAFT_CONFIG);
   assert.match(html, /The craft/);
   assert.match(html, /How I build for production/);
   assert.match(html, /PLAIN ENGLISH/);
   assert.match(html, /UNDER THE HOOD/);
+  assert.match(html, /aria-expanded="false"/);
+  assert.match(html, /aria-controls="craft-hood-data-engineering"/);
+  assert.match(html, /Decoupled OLTP-to-OLAP ingestion via PostgreSQL/);
+  assert.match(html, /LangGraph state machines, hybrid FAISS\/SQL retrieval/);
+  assert.match(html, /Star-schema dimensional models, tuned DAX measures/);
   assert.match(html, /3 MIN/);
   assert.match(html, /Guardrails \+ RAGAS/);
   assert.match(html, /4h → 1h/);
@@ -35,6 +41,15 @@ test('renderCraftMarkup includes key headings, verified metrics, mentorship CTA,
   assert.match(html, /mailto:routparamjeet@gmail\.com/);
   assert.doesNotMatch(html, /JUNIOR INTUITION/);
   assert.doesNotMatch(html, /©2026/);
+});
+
+test('renderTechStackSectionMarkup renders a proper H2 Tech stack heading and all 63 tools', () => {
+  const html = renderTechStackSectionMarkup(CRAFT_CONFIG);
+  assert.match(html, /<h2 class="tech-stack-heading" id="tech-stack-title">Tech stack<\/h2>/);
+  assert.match(html, /63 tools &amp; concepts across 6 engineering domains/);
+  assert.match(html, /Jump to Projects &amp; Live Demos/);
+  assert.match(html, /Language &amp; Libraries/);
+  assert.match(html, /GitHub Actions/);
 });
 
 test('renderTechMarquee renders all 63 requested technologies across 6 categories using official brand logos', () => {
